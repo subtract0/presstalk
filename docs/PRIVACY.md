@@ -77,8 +77,12 @@ not fetched unless you ask for it, and it also runs locally.
 **Assistant mode is not dictation mode.** PressTalk ships in dictation mode: hold,
 speak, release, paste. It also contains an experimental assistant mode which, if
 you turn it on, sends your transcript to an endpoint you configure. That mode is
-off by default and you have to set an environment variable to reach it. If you
-turn it on, your transcript goes wherever you pointed it.
+off by default. Setting `JARVISTAP_AGENT_MODE=agent` sends the transcript to
+the assistant endpoint. The separate `codex-confirm-execute` mode sends it
+to the configured Codex tool and saves up to 60 conversation turns and the
+pending command in a local conversation-memory file. Assistant replies and
+some debugging details may appear verbatim in local logs and diagnostics.
+Empty or unrecognized mode values select local dictation.
 
 **Buying is not anonymous.** Stripe processes the payment. The purchase service
 reads the payment status, purchased item and checkout email address. It stores

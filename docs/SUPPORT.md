@@ -28,17 +28,18 @@ it is plain text.
 ## The problems people hit first
 
 **How do I install the download?**
-Open the DMG and drag PressTalk onto Applications in the installer window.
-Open PressTalk from Applications, then eject the installer disk. If you already
-have PressTalk running, quit it before replacing the app. Your settings and
-licence are stored separately from the app.
+Open the DMG and double-click PressTalk. Choose **Install and Open**, or
+**Update and Open** if it is already installed. PressTalk shows the exact
+destination and reuses a verified existing installation. When installation
+finishes, eject the installer disk. Your settings, licence and downloaded
+speech model are retained.
 
 **How do updates work?**
-Versions 0.1.25 and earlier need one manual replacement with the current download.
-Quit PressTalk, replace the existing copy, and reopen it. Keep one installed copy;
-your licence and settings are stored separately. From 0.1.26, PressTalk can check
+Versions 0.1.25 and earlier need one installation of the current download.
+Use the **Update and Open** step above. From 0.1.26, PressTalk can check
 for and download signed updates automatically. Change either option in Settings.
-Updates wait for dictation and clipboard restoration to finish.
+Updates wait for dictation and clipboard restoration to finish. An unfinished
+Learn word form is kept open until you save or cancel it.
 
 **Can I dictate without holding the key?**
 Press Fn + Space to start hands-free recording and press it again to finish.
@@ -49,11 +50,16 @@ From 0.1.26, clear vocal hesitations are removed automatically in ordinary
 dictation. Meaningful words such as German “um,” acknowledgements such as
 “uh-huh,” quoted words, addresses and saved vocabulary phrases are preserved.
 A recording containing only clear hesitations inserts nothing and finishes quietly.
-English “um” is removed when the rest of its sentence is confidently English;
-ambiguous short phrases retain the word.
+English “um” is removed when the remaining speech is confidently English;
+ambiguous short phrases and meaningful German “um” are preserved.
 
 **Does selecting one vocabulary rule turn off the others?**
 Every saved correction is applied. From 0.1.28, Personal Vocabulary shows the full collection in a two-column list. Selecting a row chooses which rule to edit or remove. Add spelling appends another entry; enter multiple recognized phrases on separate lines to give one spelling several aliases. Existing entries are retained.
+
+**How can I teach PressTalk a spelling?**
+From 0.1.31, click the menu bar icon and choose **Learn word…**. Click **Record word**, wait until it says to speak, say the word or short name, then click **Stop**. Check what PressTalk heard, enter the **Correct spelling**, and click **Save word**. The correction stays in Personal Vocabulary after restarting or updating the app.
+
+Use **Record again** before saving to add another way the same word is recognized. An existing conflicting spelling is replaced only after confirmation; unrelated entries are kept. Cancel saves nothing. Recordings stay in memory and are discarded. This saves exact phrase corrections rather than training or changing the speech model; another recognition variant can be added with another recording.
 
 **Can spoken numbers be written as digits?**
 Enable **Write numbers as digits** in Settings (off by default). Clear English and German number phrases become digits, for example “ninety nine problems” → “99 problems” and “zweiundzwanzig” → “22”. Disable it to keep the recognizer’s original number formatting. Existing digits, quoted text and saved Personal Vocabulary stay literal. Ambiguous digit sequences and unsupported forms can remain words; this does not infer phone numbers or format dates.
@@ -102,8 +108,9 @@ transition issue is still under investigation.
 
 **German words come out wrong.**
 Some are fixable and some are not yet. PressTalk carries a German vocabulary
-repair pass for brand names, technical terms, and compounds. If a word you use
-often is consistently wrong, send the word and how it should be spelled.
+repair pass for brand names, technical terms, and compounds. Use **Learn word…**
+for a spelling you want to keep. Saved personal phrases take priority over the
+automatic German repair.
 
 ## Refunds
 

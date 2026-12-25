@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Speaking time calculator with stopwatch | PressTalk</title>
+  <meta name="description" content="Convert words to minutes, plan pauses and time your own reading. Free script timer for speeches, videos and voiceovers. No microphone or login required.">
+  <link rel="canonical" href="https://presstalk.app/speaking-time/">
+  <link rel="alternate" hreflang="en" href="https://presstalk.app/speaking-time/">
+  <link rel="alternate" hreflang="de" href="https://presstalk.app/de/sprechtempo/">
+  <link rel="alternate" hreflang="x-default" href="https://presstalk.app/speaking-time/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://presstalk.app/speaking-time/">
+  <meta property="og:site_name" content="PressTalk">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Speaking time calculator with stopwatch | PressTalk">
+  <meta property="og:description" content="Convert words to minutes, plan pauses and time your own reading. Free script timer for speeches, videos and voiceovers. No microphone or login required.">
+  <meta property="og:image" content="https://presstalk.app/cards/timer-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://presstalk.app/speaking-time/#calculator",
+      "name": "Script Timer",
+      "inLanguage": "en",
+      "description": "Convert words to minutes, plan pauses and time your own reading. Free script timer for speeches, videos and voiceovers. No microphone or login required.",
+      "url": "https://presstalk.app/speaking-time/",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "applicationCategory": "UtilitiesApplication",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://presstalk.app/speaking-time/#page",
+      "url": "https://presstalk.app/speaking-time/",
+      "name": "Speaking time calculator with stopwatch | PressTalk",
+      "description": "Convert words to minutes, plan pauses and time your own reading. Free script timer for speeches, videos and voiceovers. No microphone or login required.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://presstalk.app/#site"
+      },
+      "mainEntity": {
+        "@id": "https://presstalk.app/speaking-time/#calculator"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "PressTalk",
+            "item": "https://presstalk.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Speaking time calculator with stopwatch",
+            "item": "https://presstalk.app/speaking-time/"
+          }
+        ]
+      }
+    }
+  ]
+}
+  </script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172a2c;--deep:#143939;--nav:#173433;--sober:#556963;--line:#d5dfd9;--cream:#f6f7f2;--paper:#fff;--green:#00695e;--accent:#d1f6a4;--air:#e9f4ed;--orange:#ffc591;--hot:#b64a19;--code:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+body{margin:0 auto;width:min(1180px,93%);background:var(--cream);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}button{border:1px solid var(--line);border-radius:11px;padding:10px 15px;display:inline-flex;gap:8px;align-items:center;justify-content:center;line-height:1.35;background:var(--paper);font-size:14px;font-weight:600;min-height:42px}
+button:hover{background:#edf5ee;border-color:#95b9a5}button:active{transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:default;transform:none}
+:focus-visible{outline:3px solid #489eec;outline-offset:3px}
+a{color:inherit;text-underline-offset:2px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.16;font-weight:670}h1{font-size:clamp(34px,4vw,47px);max-width:23ch;letter-spacing:-.05em}h2{font-size:21px}h3{font-size:16px}
+main,article,section,div,header,aside,span,footer,details{min-width:0}
+[hidden]{display:none!important}
+.row,header,footer,.brand,.controls,.tabs,.withIcon,.summaryTop,.summaryBottom,.timerRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row,header,footer,.summaryTop,.timerRow,.summaryBottom{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--line)}
+.brand{font-size:24px;letter-spacing:-.045em;font-weight:690;gap:9px;white-space:nowrap;line-height:1.2}
+.brand em{color:var(--green);font-style:normal}.logo{height:36px;width:36px;border-radius:12px;background:var(--deep);color:var(--accent);display:grid;place-items:center}
+.privacy{display:inline-flex;align-items:center;gap:7px;color:var(--sober);font-size:13px;font-weight:560}
+.privacy svg,button svg{flex:0 0 auto}
+.tag{color:var(--green);background:var(--air);padding:4px 10px;border-radius:7px;font-size:12px;font-weight:650;line-height:1.4}
+.hero{margin:32px 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.hero p{color:var(--sober);max-width:47ch;font-size:16px;line-height:1.5;margin:0 0 1px}
+.layout{display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:"script estimate" "script settings" "extra extra";gap:16px;align-items:stretch}
+.panel{padding:clamp(19px,2.2vw,29px);background:#fff;border:1px solid var(--line);border-radius:21px}
+.script{grid-area:script;display:flex;flex-direction:column}
+.muted{color:var(--sober);font-size:14px}.tiny{color:var(--sober);font-size:13px;line-height:1.5}.mini{font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+.flat{padding:4px 7px;min-height:33px;border:0;border-radius:8px;background:transparent;color:var(--green);font-size:14px}
+.script .controls{gap:4px}.primary{background:var(--deep);border-color:var(--deep);color:#fff;font-size:15px;min-height:48px;padding:13px 20px}
+.primary:hover{background:#225652;border-color:#225652}
+.primary svg{color:var(--accent)}
+textarea{margin-top:16px;width:100%;display:block;flex:1;min-height:264px;resize:vertical;padding:19px 21px;border:1px solid #cddbd4;border-radius:13px;background:#fcfdfb;font-size:clamp(16px,1.45vw,18px);line-height:1.65;letter-spacing:-.008em;caret-color:#147754}
+textarea:focus{outline:none;border-color:#248274;box-shadow:0 0 0 3px #dceee6}
+textarea::placeholder{color:#819387}
+.counts{padding:13px 2px 19px;display:flex;flex-wrap:wrap;gap:7px 21px;font-size:14px;color:var(--sober)}
+.counts b{font-weight:680;color:var(--ink)}
+.scriptFooter{border-top:1px solid var(--line);padding-top:18px;gap:12px 18px}
+.scriptFooter .tiny{max-width:27ch}
+.estimate{grid-area:estimate;background:var(--deep);border-color:var(--deep);color:white}
+.estimate .mini{color:#c1d9d4;font-size:12px}
+#state{font-size:13px;color:var(--nav);background:var(--accent);padding:5px 10px;border-radius:8px;line-height:1.3;font-weight:680}
+.over #state{background:var(--orange)}.empty #state{background:#dce7df}
+.time{font-size:clamp(51px,5.1vw,69px);font-weight:610;line-height:1.13;letter-spacing:-.057em;margin:9px 0 5px}
+.time small{font-size:15px;text-transform:none;color:#b9d1c9;font-weight:510;letter-spacing:-.005em}
+#action{font-size:18px;line-height:1.3;letter-spacing:-.015em;max-width:46ch}
+#action b{color:var(--accent)}.over #action b{color:var(--orange)}
+.track{margin:22px 0 8px;width:100%;height:11px;border-radius:5px;position:relative;background:#3d615d;display:flex;align-items:center}
+.track span{height:100%;flex-shrink:0}.track .spoken{border-radius:5px 0 0 5px;background:var(--accent)}.track .other{background:#a9c5be}.track .miss{border-radius:0 5px 5px 0;background:var(--orange)}
+#goal{position:absolute;height:19px;width:2px;box-shadow:0 0 0 1px #163c3b66;background:white;top:-4px;transform:translateX(-1px)}
+.summaryBottom{font-size:13px;color:#cbe1da;gap:3px 14px}
+.settings{grid-area:settings}
+.settings h2{margin-bottom:18px}
+.settings .row:not(:first-child){gap:8px}.settings .row label,.settings .row span.key{font-size:15px;font-weight:580}
+.numbox{width:83px;padding:7px 9px;border-radius:9px;border:1px solid #b9cec2;min-height:39px;background:white;font-size:16px;text-align:right}
+.fieldunit{font-size:14px;color:var(--sober);display:inline-flex;align-items:center;gap:7px}
+.numbox[aria-invalid=true]{border-color:#ad461b;background:#ffede5}
+.tabs{gap:6px;margin-top:8px}
+.tabs button{font-size:13px;min-height:36px;flex:1;padding:8px 7px;white-space:nowrap;border-radius:9px}
+.tabs button[aria-pressed=true]{color:white;border-color:var(--deep);background:var(--deep)}
+.spaced{margin-top:19px}
+input[type=range]{display:block;margin:10px 0 0;accent-color:var(--green);width:100%;height:24px;cursor:pointer}
+#basis{font-size:13px;color:var(--sober);margin-top:3px}
+#basis button{font-size:13px;padding:0 2px;min-height:22px;text-decoration:underline;text-underline-offset:3px}
+.error{font-size:14px;color:#983b17;background:#fff0e7;padding:9px 12px;border-radius:9px;margin-top:12px}
+.tools{grid-area:extra;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+details summary{display:flex;list-style:none;padding:0;gap:15px;align-items:center;justify-content:space-between;font-size:17px;font-weight:640;line-height:1.3;letter-spacing:-.018em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;display:grid;place-items:center;border-radius:50%;width:30px;height:30px;background:var(--air);color:#126454;font-size:21px;font-weight:400}
+details[open] summary:after{content:"−"}
+details .muted{margin:13px 0 0}
+#acceptTime{min-height:40px;padding:8px 14px}
+#manual{margin-top:13px}.line{height:1px;background:var(--line);margin:18px 0}
+#preview{max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.62;font-size:16px;margin-top:13px}
+#preview mark{color:#723314;background:#ffe3cb;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#history{list-style:none;margin:11px 0 5px;padding:0;font-size:14px;color:var(--sober)}
+#history li{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.45}
+footer{padding:24px 1px 28px;color:var(--sober);font-size:13px;gap:9px 18px;align-items:flex-start}
+footer p{max-width:79ch}
+dialog{border:none;padding:0;max-height:92dvh;width:min(790px,94%);max-width:94%;color:var(--ink);background:var(--paper);border-radius:22px}
+dialog::backdrop{background:#0b211de3}
+.dialogbody{display:flex;flex-direction:column;max-height:90dvh;padding:clamp(20px,3vw,34px);gap:17px}
+#spokenText{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;padding-right:14px;font-size:clamp(19px,2.6vw,24px);line-height:1.65;min-height:75px}
+#spokenText:focus-visible{outline-width:2px}
+#readPanel{display:flex;flex-direction:column;overflow:auto;min-height:0;gap:13px}
+#readPanel>.muted{margin:0}
+.timerRow{padding-top:17px;border-top:1px solid var(--line)}
+#clock{font-family:var(--code);font-size:27px;font-weight:600;letter-spacing:-.04em}
+#timerInfo{color:var(--sober);font-size:13px}
+#close{font-size:26px;line-height:1;min-width:37px;min-height:37px}
+#result .time{font-size:42px;margin:17px 0 12px;color:var(--green)}
+#result p{margin-bottom:17px}
+#result .controls{margin-top:18px}
+@media(max-width:980px){.hero{align-items:flex-start;flex-direction:column;gap:9px}.hero p{max-width:68ch}.layout{grid-template-columns:1.06fr 1fr}.scriptFooter .tiny{max-width:none}.scriptFooter .primary{width:100%}.tabs{gap:4px}.tabs button{padding:8px 5px}}
+@media(max-width:800px){body{width:min(94%,650px)}.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"estimate" "script" "settings" "extra";gap:13px}.tools{grid-template-columns:minmax(0,1fr);gap:13px}.time{font-size:53px}.panel{padding:20px}.hero{margin:23px 0 18px}.hero p{font-size:15px}.hero h1{font-size:35px}textarea{min-height:191px;height:215px;flex:none}.estimate .track{margin-top:17px}.estimate .time{margin-top:5px}.counts{padding-bottom:13px}.scriptFooter{padding-top:14px}.header{height:70px}}
+@media(max-width:510px){header{height:65px}.brand{font-size:21px;gap:6px}.privacy{font-size:12px;gap:4px}.logo{width:30px;height:30px;border-radius:10px}.logo svg{width:22px}.hero h1{font-size:31px}.hero p{font-size:15px}.panel{border-radius:17px;padding:17px}.row h2{font-size:19px}.script .row{gap:6px}.script .flat{padding:4px 5px;font-size:13px}textarea{padding:13px 15px;line-height:1.53;margin-top:11px;height:169px}.counts{font-size:13px;gap:6px 12px}.estimate .time{font-size:45px}#action{font-size:16px}.summaryBottom{font-size:12px}.dialogbody{gap:12px}.timerRow{gap:9px}.timerRow .controls{gap:6px}.timerRow button{padding:10px 13px}.timerRow .primary{min-height:42px}.tools summary{font-size:16px}}
+@media(max-width:370px){.privacy span{display:none}.brand{font-size:20px}.panel{padding:15px}.time{letter-spacing:-.05em}.settings .row label{font-size:14px}.tabs{flex-wrap:wrap}.tabs button{flex:1 1 28%}.script h2{flex-basis:100%}.script .controls{margin:0 -4px}.mini{font-size:11px!important}.estimate .summaryTop{gap:5px}.numbox{width:69px}.fieldunit{gap:4px}.dialogbody{padding:16px}}
+@media(max-height:500px){.dialogbody{gap:7px;padding:12px 18px}.timerRow{padding-top:8px}#spokenText{min-height:40px}#clock{font-size:20px}#result{overflow:auto}}
+@media print{body{width:97%}button,.privacy,details,dialog,input[type=range]{display:none}.estimate{background:white;color:var(--ink)}.estimate *{color:var(--ink)!important}.layout{display:block}.panel{margin-top:10px}}
+
+/* Keep the estimate and examples usable on narrow devices and in print. */
+.notes {margin:20px 0 0;display:grid;grid-template-columns:1.16fr 1fr;gap:20px;align-items:start}
+.notes article {background:transparent}
+.notes p {margin-top:12px;max-width:65ch}
+.notes a, footer a, .switch-lang {color:var(--green);text-underline-offset:.2em}
+.notes table {margin:16px 0;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.notes th,.notes td {padding:.6em 0;border-bottom:1px solid var(--line);text-align:left}
+.notes td:last-child,.notes th:last-child {text-align:right}
+.notes caption {text-align:left;color:var(--sober);margin-bottom:5px;font-size:14px}
+.notes aside {background:var(--deep);color:#fff;border-radius:20px;padding:clamp(22px,3vw,34px)}
+.notes aside small {color:var(--accent);font-weight:600;display:block;margin-bottom:12px}
+.notes aside h2 {font-size:clamp(25px,2.4vw,36px);max-width:22ch;line-height:1.1}
+.notes aside p {color:#ebf6f1}
+.notes aside a {color:var(--accent)}
+.notes aside .get {display:inline-flex;font-weight:650;font-size:16px;text-decoration:none;background:var(--accent);color:var(--deep);padding:12px 17px;border-radius:12px;margin:6px 0 0}
+.notes .get:hover {background:#fff}
+.notes a:focus-visible {outline:3px solid currentColor;outline-offset:4px}
+.notes .terms {font-size:14px}
+footer nav {display:flex;flex-wrap:wrap;gap:9px 16px}
+.skip {position:absolute;left:8px;top:-150px;background:#fff;color:var(--deep);padding:12px;border-radius:8px;z-index:8}
+.skip:focus {top:8px}
+.switch-lang {font-size:14px;font-weight:600}
+@media (max-width:800px){.notes {grid-template-columns:minmax(0,1fr);gap:14px}.notes aside{grid-row:1}}
+@media (max-width:540px){header {flex-wrap:wrap;height:auto;min-height:74px;padding:14px 0;gap:8px 14px}.privacy{order:3;flex:0 0 100%}}
+@media print{.notes aside, .switch-lang, footer nav {display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to calculator</a>
+<header>
+ <div class="brand"><div class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11v6M8 6v16M13 10v8M18 3v22M23 9v10"/></svg></div><span>Script <em>Timer</em></span></div>
+ <div class="privacy"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>On this device · </span>No microphone</div>
+ <a class="switch-lang" href="/de/sprechtempo/" lang="de">Deutsch</a>
+</header>
+<main id="main">
+ <div class="hero"><h1>How long is your script?</h1><p>Set the length of your clip and paste your script. Read it aloud with the stopwatch to get a more accurate estimate.</p></div>
+ <noscript>Enable JavaScript for the calculator or use the worked examples below.</noscript>
+ <div class="layout">
+  <article class="panel script">
+   <div class="row"><h2><label for="copy">Your script</label></h2><div class="controls"><button id="sample" class="flat">Example</button><button id="clear" class="flat">Clear</button><button id="save" class="flat" title="Download your script as a text file"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save</button></div></div>
+   <textarea id="copy" placeholder="Paste your script or try the example…" spellcheck="false" autocorrect="off" autocomplete="off"></textarea>
+   <div class="counts"><span><b id="wc">0</b> <span id="wUnit">words</span></span><span><b id="cc">0</b> characters</span><span><b id="sent">0</b> <span id="sUnit">sentences</span></span></div>
+   <div class="row scriptFooter">
+    <button class="primary" id="open"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4M12 6V3M12 10v5l3 1M18 8l2-2"/></svg>Time my script</button>
+    <p class="tiny">Read aloud. The stopwatch measures time without recording you.</p>
+   </div>
+   <div class="row" id="restoreRow" hidden style="margin-top:12px"><p class="tiny">Previous draft available</p><button class="flat" id="restore">Restore</button></div>
+  </article>
+  <section class="panel estimate" id="summary" aria-label="Timing estimate" aria-live="polite">
+   <div class="summaryTop"><div class="mini">Total time</div><span id="state">Estimate</span></div>
+   <div class="time"><span id="duration">–</span> <small id="durationUnit">min / sec</small></div>
+   <p id="action"></p>
+   <div class="track" aria-hidden="true"><span id="fit" class="spoken"></span><span id="free" class="other"></span><span id="excess" class="miss"></span><div id="goal"></div></div>
+   <div class="summaryBottom"><span id="targetWords"></span><span id="usage"></span></div>
+  </section>
+  <section class="panel settings" id="controls">
+   <div class="row"><h2>Timing and pace</h2><button class="flat" id="reset">Reset</button></div>
+   <div class="row"><label for="target">Total clip length</label><span class="fieldunit"><input class="numbox" id="target" type="number" inputmode="numeric" min="1" max="86400" value="45" step="1" aria-describedby="errors">sec</span></div>
+   <div class="tabs" aria-label="Choose a clip length"><button data-secs="15">15 s</button><button data-secs="30">30 s</button><button data-secs="45">45 s</button><button data-secs="60">1 min</button><button data-secs="90">90 s</button><button data-secs="180">3 min</button></div>
+   <div class="row spaced"><label for="extra">Time without speech</label><span class="fieldunit"><input class="numbox" id="extra" type="number" inputmode="numeric" min="0" max="86399" value="3" step="1" aria-describedby="errors">sec</span></div>
+   <p class="tiny">Allow time for music, titles or a closing shot.</p>
+   <div class="row spaced"><label for="speed">Words per minute</label><span class="fieldunit"><input class="numbox" id="speed" type="number" inputmode="decimal" min="1" max="1000" value="120" step="any" aria-describedby="errors"></span></div>
+   <input type="range" min="40" max="240" value="120" id="pace" aria-label="Set your speaking pace" step="1">
+   <div id="basis">Start at 120 words per minute. Time a read to find your own pace.</div>
+   <p class="error" id="errors" role="status" hidden></p>
+  </section>
+  <div class="tools">
+   <details class="panel" id="fitDetails">
+    <summary>Where does time run out?</summary>
+    <p class="muted" id="introCut"></p>
+    <div id="preview"></div>
+    <p class="tiny" style="margin-top:14px">The cutoff is an estimate. Spell out numbers and abbreviations, then read the finished script aloud.</p>
+   </details>
+   <details class="panel" id="previous">
+    <summary>Enter a time and compare takes</summary>
+    <p class="muted">Already recorded this draft? Enter the length of your read, including natural pauses. Leave out music and titles.</p>
+    <div class="controls" id="manual"><label class="fieldunit" for="actual"><input id="actual" class="numbox" type="number" min="0.1" max="86400" step="any" inputmode="decimal" placeholder="42">sec</label><button id="acceptTime">Use this pace</button></div>
+    <p id="feedback" role="status" class="tiny" style="margin-top:7px"></p>
+    <div class="line"></div>
+    <div class="row"><h3>Last three takes</h3><button class="flat" id="deleteTakes" hidden>Clear history</button></div>
+    <ol id="history"></ol>
+   </details>
+  </div>
+ </div>
+<section class="notes" aria-label="Worked example and dictation">
+  <article class="panel">
+    <h2>How many words fit in one minute?</h2>
+    <p>At 120 words per minute, you speak two words a second. A 45-second clip with a three-second intro leaves 42 seconds of speech. That gives you <strong>84 words</strong>.</p>
+    <table><caption>Examples at 120 words per minute with no intro</caption>
+      <thead><tr><th scope="col">Speaking time</th><th scope="col">Words</th></tr></thead>
+      <tbody><tr><th scope="row">30 seconds</th><td>60</td></tr><tr><th scope="row">60 seconds</th><td>120</td></tr><tr><th scope="row">90 seconds</th><td>180</td></tr><tr><th scope="row">5 minutes</th><td>600</td></tr></tbody>
+    </table>
+    <p>Divide your word count by your speaking rate in words per minute, then multiply by 60 to get the length in seconds. Add the time without speech.</p>
+    <p>Measure your own pace with the stopwatch. Include breathing pauses in the reading. Enter only extra time such as an intro separately.</p>
+  </article>
+  <aside>
+    <small>PressTalk for Mac</small><h2>Over time? Say it in fewer words.</h2>
+    <p>Click in the script box. With PressTalk, hold Fn and say the shorter version. Release the key and check whether it fits.</p>
+    <p>This calculator is free and needs no microphone. Dictation uses the separate Mac app, which recognizes speech offline after setup.</p>
+    <p><a class="get" href="/download.html">Try PressTalk free ↗</a></p>
+    <p class="terms">Apple Silicon M1 or later · macOS 14+ · 3 days with no account or card. Keep it for <a href="/buy.html">$20 once</a>.</p>
+    <p><a href="/mac-dictation/">Set up dictation on your Mac</a></p>
+  </aside>
+</section>
+</main>
+<footer><p>Your script stays in this tab. Download a copy to keep it. The estimate rounds up to the next second. Numbers, abbreviations and names may take longer to read.</p><nav><a href="/">PressTalk</a><a href="https://github.com/subtract0/presstalk/blob/main/docs/PRIVACY.md" hreflang="en">App privacy</a><a href="/impressum.html">Impressum</a></nav></footer>
+<dialog id="reader" aria-labelledby="modalHeading">
+ <div class="dialogbody">
+  <div class="row"><h2 id="modalHeading">Read your script</h2><button class="flat" id="close" aria-label="Close stopwatch">×</button></div>
+  <div id="readPanel">
+   <p class="muted" id="instructions">Press Start and read the full script aloud. Include natural pauses. Pause the stopwatch if you get interrupted.</p>
+   <div id="spokenText" tabindex="0"></div>
+   <div class="timerRow"><div><div id="clock">0:00</div><div id="timerInfo">Ready</div></div><div class="controls"><button id="start" class="primary">Start</button><button id="end" disabled>Done</button></div></div>
+  </div>
+  <div id="result" hidden><div class="tag">Take complete</div><div class="time" id="measured"></div><p id="measurement"></p>
+   <div class="controls"><button class="primary" id="apply">Use this pace</button><button id="repeat">Try again</button></div>
+  </div>
+ </div>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const put=(id,t)=>{$(id).textContent=t};
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d});
+const label=(n,s,p)=>fmt(n)+' '+(n===1?s:p);
+const words=n=>label(n,'word','words');
+const sec=n=>label(n,'second','seconds');
+const script=$('copy'),target=$('target'),extra=$('extra'),speed=$('speed'),pace=$('pace');
+const example='The day before my talk, a friend asked what I wanted people to remember on the train home. I showed her twelve slides. She waited. It took me a minute to find the point. In the end, I kept one picture, a customer story, and a question. Who needs to hear this from you? On the train home, someone sent me a photo of a notebook. Under that question, she had written the name of the first person she would call in the morning.';
+let lastText=null, tokens=[], raw='',prev='',preset='initial',observed=null,takes=[],revision=0,limit=0;
+function count(s){
+ return [...s.matchAll(/\p{N}+(?:[.,:]\p{N}+)+(?:\p{L}+)?|[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:[’'‐‑-][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu)];
+}
+function stamp(seconds){
+ const t=Math.max(0,Math.floor(seconds)),mm=Math.floor(t/60)%60,ss=t%60,h=Math.floor(t/3600);
+ return (h?h+':'+String(mm).padStart(2,'0'):mm)+':'+String(ss).padStart(2,'0');
+}
+function clockStamp(seconds){
+ const tenths=Math.floor(seconds*10);
+ return stamp(tenths/10)+'.'+(tenths%10);
+}
+function getPace(){return observed!==null?observed:speed.valueAsNumber}
+function validate(){
+ const t=target.valueAsNumber,e=extra.valueAsNumber,v=getPace();
+ const errs=[];
+ function check(el,bad,message){
+  el.setAttribute('aria-invalid',String(bad));
+  if(bad)errs.push(message);
+ }
+ check(target,!Number.isInteger(t)||t<1||t>86400,'Enter a whole number of seconds between 1 and 86,400.');
+ check(extra,!Number.isInteger(e)||e<0||e>=t||e>=86400,'Enter whole seconds for time without speech, from zero up to one second less than the clip length.');
+ check(speed,!Number.isFinite(v)||v<1||v>1000,'Choose a pace between 1 and 1,000 words per minute.');
+ $('errors').hidden=!errs.length;put('errors',errs[0]||'');
+ return !errs.length;
+}
+function showLimit(){
+ if(!$('fitDetails').open)return;
+ const view=$('preview');
+ view.replaceChildren();
+ if(limit===null){put('introCut','Check your timing settings first.');return}
+ if(!tokens.length){put('introCut','Paste your script first.');return}
+ if(tokens.length<=limit){
+  put('introCut','Your full script fits at this pace.');
+  view.textContent=raw;return;
+ }
+ const split=tokens[limit].index;
+ put('introCut','The highlighted text runs past your time limit. You can make cuts anywhere in the script. Your original text is unchanged.');
+ view.append(document.createTextNode(raw.slice(0,split)));
+ const m=document.createElement('mark');m.textContent=raw.slice(split);view.append(m)
+}
+function updateBar(silent,voice,excess,threshold){
+ $('free').style.width=silent+'%';$('fit').style.width=voice+'%';
+ $('excess').style.width=excess+'%';$('goal').style.left=threshold+'%';
+}
+function action(b,tail){
+ const node=$('action');node.replaceChildren();
+ if(b){const strong=document.createElement('b');strong.textContent=b;node.append(strong)}
+ node.append(document.createTextNode(tail));
+}
+function update(){
+ if(script.value!==lastText){
+  raw=script.value;lastText=raw;revision++;
+  tokens=count(raw);
+  put('wc',fmt(tokens.length));put('wUnit',tokens.length===1?'word':'words');
+  put('cc',fmt(Array.from(raw).length));
+  const sentences=raw.split(/[.!?…]+(?:[»“”"’)\]]*)?(?=\s|$)/u).filter(r=>/[\p{L}\p{N}]/u.test(r)).length;
+  put('sent',fmt(sentences));put('sUnit',sentences===1?'sentence':'sentences');
+  put('feedback','');$('actual').value='';
+  renderTakes()
+ }
+ $('sample').disabled=raw===example;$('save').disabled=!raw.trim();$('clear').disabled=!raw.length;$('open').disabled=!tokens.length;
+ const n=tokens.length,t=target.valueAsNumber,e=extra.valueAsNumber,p=getPace(),box=$('summary');
+ document.querySelectorAll('[data-secs]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.secs===t)));
+ box.classList.remove('empty','over');
+ if(Number.isFinite(p)){pace.min=Math.min(40,Math.max(1,Math.floor(p)));pace.max=Math.max(240,Math.min(1000,Math.ceil(p)));pace.value=Math.round(p)}
+ if(preset==='measured')put('basis','Using your measured pace at full precision.');
+ else if(preset==='manual')put('basis','Using your chosen pace, including natural pauses.');
+ else $('basis').innerHTML='Start at 120 words per minute. Time a read to find your own pace.';
+ if(!validate()){
+  box.classList.add('empty');put('state','Check settings');put('duration','–');put('durationUnit','');put('targetWords','');put('usage','');
+  action('','Check the highlighted time or pace.');
+  limit=null;updateBar(0,0,0,100);showLimit();return
+ }
+ limit=Math.floor((t-e)*p/60+1e-8);
+ const voice=n*60/p,exact=voice+e,total=Math.ceil(exact-1e-8),delta=limit-n,budget=Math.max(t,exact);
+ put('targetWords','Room for '+words(limit));
+ put('usage','Target '+stamp(t)+(e?' · '+fmt(e)+' sec without speech':''));
+ updateBar(e*100/budget,Math.min(voice,t-e)*100/budget,Math.max(0,exact-t)*100/budget,t*100/budget);
+ if(!n){
+  box.classList.add('empty');put('state','Ready');put('duration','–');put('durationUnit','');
+  action('','Paste a script or try the example.')
+ }else{
+  put('duration',stamp(total));put('durationUnit',total>=3600?'hr / min / sec':'min / sec');
+  if(delta<0){
+   box.classList.add('over');put('state',sec(total-t)+' over');
+   action('Cut '+words(-delta),' to fit your clip.')
+  }else if(delta===0){
+   put('state','Fits');action('Right on time.',' There is no room for another word.')
+  }else{
+   put('state','Fits');action('You can add '+words(delta)+'.', t-total>0?' '+sec(t-total)+' left.':'')
+  }
+ }
+ showLimit()
+}
+function replace(s){
+ if(s===script.value)return;
+ if(script.value.trim().length){prev=script.value;$('restoreRow').hidden=false}
+ script.value=s;update();script.focus();script.scrollTop=0
+}
+$('clear').onclick=()=>replace('');
+$('restore').onclick=()=>{const v=prev;prev='';$('restoreRow').hidden=true;script.value=v;update();script.focus()};
+$('sample').onclick=()=>replace(example);
+$('save').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([script.value],{type:'text/plain;charset=utf-8'}));
+ link.download='My-script.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+[script,target,extra].forEach(el=>el.addEventListener('input',update));
+speed.oninput=()=>{observed=null;preset='manual';update()};
+pace.oninput=()=>{observed=null;speed.value=pace.value;preset='manual';update()};
+$('fitDetails').ontoggle=showLimit;
+document.querySelectorAll('[data-secs]').forEach(b=>b.onclick=()=>{target.value=b.dataset.secs;update()});
+$('reset').onclick=()=>{target.value=45;extra.value=3;speed.value=120;observed=null;preset='initial';update()};
+function renderTakes(){
+ let list=$('history');list.replaceChildren();$('deleteTakes').hidden=!takes.length;
+ if(!takes.length){const li=document.createElement('li');li.textContent='No takes yet.';list.append(li)}
+ for(const item of takes){
+  const li=document.createElement('li');
+  li.textContent=clockStamp(item.time)+' · '+words(item.n)+' · '+fmt(item.p,1)+' wpm'+(revision!==item.revision?' · earlier draft':'');
+  list.append(li)
+ }
+}
+$('deleteTakes').onclick=()=>{takes=[];renderTakes();put('feedback','')};
+function validReading(n,t){
+ if(n<1)return 'Paste the script for your recording first.';
+ if(!Number.isFinite(t)||t<0.1||t>86400)return 'Enter the length of your recording in seconds.';
+ const v=n*60/t;
+ if(v<1||v>1000)return 'Check your time and word count. The measured pace is outside the supported range.';
+ return ''
+}
+function applyReading(t){
+ const n=tokens.length;const error=validReading(n,t);
+ if(error){put('feedback',error);return false}
+ const p=n*60/t;observed=p;speed.value=Math.round(p*100)/100;preset='measured';
+ takes.unshift({n,time:t,p,revision});takes.length=Math.min(3,takes.length);
+ renderTakes();update();
+ put('feedback','Pace updated · '+fmt(p,1)+' words per minute.');return true
+}
+$('acceptTime').onclick=()=>applyReading($('actual').valueAsNumber);
+$('actual').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();$('acceptTime').click()}};
+const modal=$('reader');
+let acc=0,since=0,active=false,ticker=null;
+function elapsed(){return acc+(active?(performance.now()-since)/1000:0)}
+function halt(){
+ if(active){acc=elapsed();active=false}
+ if(ticker!==null){cancelAnimationFrame(ticker);ticker=null}
+}
+function drawClock(){put('clock',clockStamp(elapsed()));if(active)ticker=requestAnimationFrame(drawClock)}
+function resetClock(){
+ halt();acc=0;$('readPanel').hidden=false;$('result').hidden=true;
+ $('spokenText').textContent=raw;$('spokenText').scrollTop=0;
+ put('start','Start');$('end').disabled=true;put('timerInfo','Ready');drawClock()
+}
+$('open').onclick=()=>{if(!tokens.length)return;resetClock();modal.showModal();$('start').focus()};
+$('close').onclick=()=>{halt();modal.close()};
+modal.onclose=()=>{halt();$('spokenText').textContent=''};
+$('start').onclick=()=>{
+ if(active){halt();put('start','Resume');put('timerInfo','Paused');drawClock();return}
+ since=performance.now();active=true;$('end').disabled=false;
+ put('start','Pause');put('timerInfo','Running');drawClock()
+};
+$('end').onclick=()=>{
+ halt();$('readPanel').hidden=true;$('result').hidden=false;
+ const n=tokens.length;const error=validReading(n,acc);
+ put('measured',error?'Try again':fmt(n*60/acc,1)+' wpm');
+ put('measurement',error||words(n)+' in '+fmt(acc,1)+' seconds. Apply this pace to your next draft.');
+ $('apply').disabled=Boolean(error);$(error?'repeat':'apply').focus()
+};
+$('apply').onclick=()=>{if(applyReading(acc)){modal.close();$('summary').scrollIntoView({block:'nearest'})}};
+$('repeat').onclick=()=>{resetClock();$('start').focus()};
+window.addEventListener('pagehide',halt);
+script.value=example;update();
+</script>
+</body>
+</html>

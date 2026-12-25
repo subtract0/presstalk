@@ -74,7 +74,7 @@ def main() -> int:
         if not target.exists():
             target.write_bytes(fetch(url))
             downloaded += 1
-        out.append(block.strip().replace(url, f"fonts/{name}"))
+        out.append(block.strip().replace(url, name))
 
     if not out:
         print("no latin/latin-ext faces survived filtering", file=sys.stderr)

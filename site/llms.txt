@@ -1,0 +1,26 @@
+# PressTalk
+
+> PressTalk is a Mac dictation app. Hold Fn, speak and release to insert text in the active app. It requires Apple Silicon (M1 or later) and macOS 14 or later. Dictation works offline after the initial speech model download of about 460 MB.
+
+The trial lasts three days from the first successful dictation. It needs no account or card and ends automatically. A Mac licence is a one-time purchase. Check the relevant local licence page for current terms. Insertion uses the standard macOS clipboard, so Handoff, clipboard managers and the destination app matter for privacy.
+
+## Product
+- [Product facts in JSON](https://presstalk.app/product.json)
+- [PressTalk for Mac](https://presstalk.app/)
+- [Setup and download](https://presstalk.app/download.html)
+- [Current licence offer](https://presstalk.app/buy.html)
+- [Mac dictation and offline test](https://presstalk.app/mac-dictation/)
+- [Tests, methods and limitations](https://presstalk.app/evidence.html)
+- [Privacy](https://github.com/subtract0/presstalk/blob/main/docs/PRIVACY.md)
+- [Support](https://github.com/subtract0/presstalk/blob/main/docs/SUPPORT.md)
+
+## Deutsch
+- [PressTalk für Mac](https://presstalk.app/de/)
+- [Einrichtung und Download](https://presstalk.app/de/download.html)
+- [Aktuelles Lizenzangebot](https://presstalk.app/de/buy.html)
+- [Am Mac diktieren und offline testen](https://presstalk.app/de/diktieren-am-mac/)
+
+## Free browser tools
+- [Speaking time calculator](https://presstalk.app/speaking-time/)
+- [Redezeit berechnen und Sprechtempo messen](https://presstalk.app/de/sprechtempo/)
+- [Tippen oder diktieren](https://tools.presstalk.app/de/tippen-oder-diktieren/)

@@ -1,0 +1,58 @@
+{
+  "name": "PressTalk",
+  "url": "https://presstalk.app/",
+  "category": "Push-to-talk dictation for Mac",
+  "requirements": {
+    "system": "macOS 14 or later",
+    "chip": "Apple Silicon M1 or later",
+    "setup": "About 460 MB speech model download, microphone and Accessibility permissions"
+  },
+  "dictation": {
+    "workflow": "Hold Fn, speak, release to insert text in the active app.",
+    "worksOfflineAfterSetup": true,
+    "clipboard": "Uses the standard macOS clipboard. Check Handoff, clipboard utilities and destination app sync.",
+    "supportedPlatforms": [
+      "macOS"
+    ]
+  },
+  "trial": {
+    "days": 3,
+    "begins": "first successful dictation",
+    "creditCardRequired": false,
+    "accountRequired": false,
+    "autoCharge": false
+  },
+  "licence": {
+    "term": "one-time Mac purchase",
+    "updates": "Includes future Mac releases as published.",
+    "refundWindowDays": 14
+  },
+  "pages": {
+    "en": {
+      "home": "https://presstalk.app/",
+      "download": "https://presstalk.app/download.html",
+      "licence": "https://presstalk.app/buy.html",
+      "founderPrice": {
+        "amount": "20.00",
+        "currency": "USD"
+      },
+      "dictationGuide": "https://presstalk.app/mac-dictation/",
+      "freeSpeakingTimeCalculator": "https://presstalk.app/speaking-time/"
+    },
+    "de": {
+      "home": "https://presstalk.app/de/",
+      "download": "https://presstalk.app/de/download.html",
+      "licence": "https://presstalk.app/de/buy.html",
+      "founderPrice": {
+        "amount": "20.00",
+        "currency": "EUR"
+      },
+      "dictationGuide": "https://presstalk.app/de/diktieren-am-mac/",
+      "freeSpeakingTimeCalculator": "https://presstalk.app/de/sprechtempo/"
+    }
+  },
+  "evidence": "https://presstalk.app/evidence.html",
+  "privacy": "https://github.com/subtract0/presstalk/blob/main/docs/PRIVACY.md",
+  "support": "https://github.com/subtract0/presstalk/blob/main/docs/SUPPORT.md",
+  "source": "https://github.com/subtract0/presstalk"
+}

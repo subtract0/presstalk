@@ -1,5 +1,3 @@
-@import url("fonts/fonts.css");
-
 :root {
   color-scheme: light;
   --paper: #f8f7f4;
@@ -233,4 +231,84 @@ details[open] summary::after { content: "−"; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Guides, tools and an explicit mobile-to-Mac handoff. */
+:root { --copy: #555b50; }
+.site-header .switch { text-decoration: underline; text-underline-offset: .24em; }
+.guide, .paths, .handoff { overflow-wrap: anywhere; }
+.handoff { margin: 12px 0 0; font-size: 13px; color: var(--copy); }
+.handoff input { display: block; width: min(100%, 22rem); margin: .4rem 0; padding: 8px; font-size: 16px; }
+.copy-link { padding: .5em 0; min-height: 36px; border: 0; cursor: pointer; color: inherit; background: none; font: inherit; text-decoration: underline; text-underline-offset: .22em; }
+.copy-link:hover { color: var(--accent); }
+.handoff span:not(:empty) { display: block; }
+.hero-copy .handoff, .campaign-intro .handoff { display: none; }
+.read-guide { margin: 15px 0 25px; font-size: 15px; }
+.pathways h2 { font-size: clamp(29px, 3.5vw, 48px); line-height: 1.1; letter-spacing: -.05em; }
+.paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+.paths > a { display: flex; flex-direction: column; padding: clamp(21px, 2.4vw, 32px); text-decoration: none; border: 1px solid var(--line); border-radius: 20px; }
+.paths > a:hover, .paths > a:focus-visible { background: white; border-color: var(--green); }
+.paths h3 { font-size: 23px; letter-spacing: -.04em; line-height: 1.13; }
+.paths p { margin: 16px 0 24px; font-size: 16px; color: var(--copy); }
+.paths span { font-size: 15px; font-weight: 600; margin-top: auto; color: var(--green); }
+.guide { display: grid; grid-template-columns: 1.36fr 1fr; align-items: center; gap: 32px 5%; padding: 52px 0 80px; }
+.guide a:not(.button) { color: var(--green); text-underline-offset: .22em; }
+.guide h1 { font-size: clamp(50px, 5.3vw, 78px); font-weight: 800; letter-spacing: -.063em; line-height: 1.03; margin-top: 20px; }
+.guide h1 span { color: var(--accent); }
+.guide h2 { font-size: clamp(27px, 2.65vw, 37px); letter-spacing: -.045em; line-height: 1.13; margin-bottom: 20px; }
+.guide .intro { color: var(--copy); font-size: 19px; line-height: 1.55; margin: 24px 0; max-width: 55ch; }
+.guide ol { margin: 0 0 1.2em; padding-left: 1.28em; }
+.guide li { margin-bottom: .95em; padding-left: .4em; }
+.guide li::marker { color: var(--green); font-weight: 600; }
+.guide li, .guide-copy > p, .try-band p { color: var(--copy); }
+.guide strong { color: var(--ink); }
+.guide section { scroll-margin-top: 18px; }
+.jump { display: flex; gap: 12px 24px; flex-wrap: wrap; font-size: 15px; }
+.sample { padding: clamp(24px, 3vw, 42px); background: #e7efdf; border-radius: 25px; color: #284335; }
+.sample .eyebrow { color: var(--green); font-weight: 600; }
+.sample blockquote { font: 600 clamp(25px, 2.4vw, 36px)/1.22 var(--display); letter-spacing: -.038em; margin: 22px 0 25px; }
+.sample p:last-child { font-size: 15px; }
+.steps, .try-band { grid-column: 1/-1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7%; margin: 28px 0; }
+.steps section { padding: 34px 0 20px; border-top: 1px solid var(--line); }
+.step-no { color: var(--green); font-size: 14px; font-weight: 600; margin-bottom: 18px; }
+.guide-copy { grid-column: 1/-1; margin: 0 auto; width: min(760px, 100%); border-top: 1px solid var(--line); padding: 38px 0 23px; }
+.guide-copy > p { margin: 0 0 18px; }
+.guide-copy.faq-list { max-width: 100%; }
+.guide-copy.faq-list details p { font-size: 16px; color: var(--copy); }
+.try-band { background: var(--accent-soft); padding: clamp(22px, 4vw, 55px); align-items: center; border-radius: 22px; grid-template-columns: 1.4fr 1fr; }
+.try-band p { margin-top: 12px; }
+.try-band .trial-note { font-size: 14px; }
+.try-band .button { font-size: 16px; }
+:lang(de) .hero h1 { font-size: clamp(45px, 6.63vw, 90px); }
+@media (max-width: 920px) {
+  .guide { grid-template-columns: 1fr; }
+  .paths { gap: 10px; }
+  .steps, .try-band { gap: 25px; }
+  .sample { max-width: 660px; }
+}
+@media (max-width: 760px) {
+  .hero-copy .handoff, .campaign-intro .handoff { display: block; margin-top: 4px; }
+  .hero-copy .handoff input, .campaign-intro .handoff input { margin-inline: auto; }
+  :lang(de) .hero h1 { font-size: clamp(40px, 13.45vw, 86px); }
+  .site-header { gap: 10px; }
+  .guide { padding: 22px 0 44px; gap: 27px; }
+  .guide h1 { font-size: clamp(37px, 9.75vw, 58px); }
+  .guide .intro { font-size: 17px; }
+  .paths, .steps, .try-band { grid-template-columns: minmax(0,1fr); margin: 9px 0; }
+  .paths { margin-top: 24px; }
+  .paths p { margin: 9px 0 14px; }
+  .steps section { padding: 26px 0 5px; }
+  .guide-copy { padding: 26px 0 8px; }
+}
+@media (max-width: 385px) {
+  .site-header .nav { gap: 10px; }
+  .site-header .nav-buy { padding: 8px 10px; }
+  .brand { font-size: 18px; gap: 7px; }
+  .document h1 { font-size: 37px; overflow-wrap: anywhere; }
+}
+.guide h1, .hero h1, body.campaign-page .campaign-intro h1 { letter-spacing: -.047em; word-spacing: .02em; }
+.guide-copy :is(summary, a), .paths a { text-wrap: pretty; }
+@media (max-width: 760px) {
+  :lang(de) .hero h1 { font-size: clamp(38px, 13.1vw, 82px); }
+  .guide h1 { font-size: clamp(32px, 9.55vw, 58px); }
 }

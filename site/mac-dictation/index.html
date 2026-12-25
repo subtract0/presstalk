@@ -59,7 +59,8 @@
   <link rel="preload" href="/fonts/archivo-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
-  <script src="/entry.js" defer></script>
+  <script src="/entry.js?v=2" defer></script>
+  <noscript><style>[inert] { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -83,7 +84,7 @@
   <blockquote>“I’ll pick up the key tomorrow at nine thirty and bring you the paperwork.”</blockquote>
   <p>Check the time and the punctuation. Try a name you write often on your second pass.</p>
 </aside>
-<section class="compatibility" id="compatibility" aria-labelledby="check-title" hidden>
+<section class="compatibility" id="compatibility" aria-labelledby="check-title" inert>
   <div>
     <h2 id="check-title">Will PressTalk run on my Mac?</h2>
     <p>Compare your selections with the system requirements. This check runs in your browser without inspecting your device.</p>
@@ -97,7 +98,7 @@
         <select id="system"><option value="unknown">Not sure</option><option value="14_or_later">14 or later</option><option value="earlier">Earlier than 14</option></select>
       </label>
     </div>
-    <p role="status" aria-live="polite"></p>
+    <p role="status" aria-live="polite">Choose About This Mac in the Apple menu to see the chip and macOS version.</p>
     <a data-next href="#apple" hidden>Next step</a>
   </div>
 </section>

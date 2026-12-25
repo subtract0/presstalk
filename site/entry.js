@@ -75,6 +75,7 @@
     chip.addEventListener('change', update);
     system.addEventListener('change', update);
     update();
+    panel.removeAttribute('inert');
     panel.hidden = false;
   }
   try {

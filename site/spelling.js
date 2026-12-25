@@ -140,5 +140,8 @@
   copySpelling.addEventListener('click', () => copy('spelling'));
   copyVariants.addEventListener('click', () => copy('variants'));
   load('name');
-  panel.hidden = byId('try-link').hidden = byId('parts').hidden = false;
+  for (const section of [panel, byId('try-link'), byId('parts')]) {
+    section.removeAttribute('inert');
+    section.hidden = false;
+  }
 })();

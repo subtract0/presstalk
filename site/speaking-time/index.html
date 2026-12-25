@@ -214,11 +214,11 @@ footer nav {display:flex;flex-wrap:wrap;gap:9px 16px}
 <main id="main">
  <div class="hero"><h1>How long is your script?</h1><p>Set the length of your clip and paste your script. Read it aloud with the stopwatch to get a more accurate estimate.</p></div>
  <noscript>Enable JavaScript for the calculator or use the worked examples below.</noscript>
- <div class="layout">
+ <div class="layout" inert>
   <article class="panel script">
-   <div class="row"><h2><label for="copy">Your script</label></h2><div class="controls"><button id="sample" class="flat">Example</button><button id="clear" class="flat">Clear</button><button id="save" class="flat" title="Download your script as a text file"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save</button></div></div>
-   <textarea id="copy" placeholder="Paste your script or try the example…" spellcheck="false" autocorrect="off" autocomplete="off"></textarea>
-   <div class="counts"><span><b id="wc">0</b> <span id="wUnit">words</span></span><span><b id="cc">0</b> characters</span><span><b id="sent">0</b> <span id="sUnit">sentences</span></span></div>
+   <div class="row"><h2><label for="copy">Your script</label></h2><div class="controls"><button id="sample" disabled class="flat">Example</button><button id="clear" class="flat">Clear</button><button id="save" class="flat" title="Download your script as a text file"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save</button></div></div>
+   <textarea id="copy" placeholder="Paste your script or try the example…" spellcheck="false" autocorrect="off" autocomplete="off">The day before my talk, a friend asked what I wanted people to remember on the train home. I showed her twelve slides. She waited. It took me a minute to find the point. In the end, I kept one picture, a customer story, and a question. Who needs to hear this from you? On the train home, someone sent me a photo of a notebook. Under that question, she had written the name of the first person she would call in the morning.</textarea>
+   <div class="counts"><span><b id="wc">84</b> <span id="wUnit">words</span></span><span><b id="cc">423</b> characters</span><span><b id="sent">8</b> <span id="sUnit">sentences</span></span></div>
    <div class="row scriptFooter">
     <button class="primary" id="open"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4M12 6V3M12 10v5l3 1M18 8l2-2"/></svg>Time my script</button>
     <p class="tiny">Read aloud. The stopwatch measures time without recording you.</p>
@@ -226,16 +226,16 @@ footer nav {display:flex;flex-wrap:wrap;gap:9px 16px}
    <div class="row" id="restoreRow" hidden style="margin-top:12px"><p class="tiny">Previous draft available</p><button class="flat" id="restore">Restore</button></div>
   </article>
   <section class="panel estimate" id="summary" aria-label="Timing estimate" aria-live="polite">
-   <div class="summaryTop"><div class="mini">Total time</div><span id="state">Estimate</span></div>
-   <div class="time"><span id="duration">–</span> <small id="durationUnit">min / sec</small></div>
-   <p id="action"></p>
-   <div class="track" aria-hidden="true"><span id="fit" class="spoken"></span><span id="free" class="other"></span><span id="excess" class="miss"></span><div id="goal"></div></div>
-   <div class="summaryBottom"><span id="targetWords"></span><span id="usage"></span></div>
+   <div class="summaryTop"><div class="mini">Total time</div><span id="state">Fits</span></div>
+   <div class="time"><span id="duration">0:45</span> <small id="durationUnit">min / sec</small></div>
+   <p id="action"><b>Right on time.</b> There is no room for another word.</p>
+   <div class="track" aria-hidden="true"><span id="fit" style="width: 93.3333%;" class="spoken"></span><span id="free" style="width: 6.66667%;" class="other"></span><span id="excess" style="width: 0%;" class="miss"></span><div id="goal" style="left: 100%;"></div></div>
+   <div class="summaryBottom"><span id="targetWords">Room for 84 words</span><span id="usage">Target 0:45 · 3 sec without speech</span></div>
   </section>
   <section class="panel settings" id="controls">
    <div class="row"><h2>Timing and pace</h2><button class="flat" id="reset">Reset</button></div>
    <div class="row"><label for="target">Total clip length</label><span class="fieldunit"><input class="numbox" id="target" type="number" inputmode="numeric" min="1" max="86400" value="45" step="1" aria-describedby="errors">sec</span></div>
-   <div class="tabs" aria-label="Choose a clip length"><button data-secs="15">15 s</button><button data-secs="30">30 s</button><button data-secs="45">45 s</button><button data-secs="60">1 min</button><button data-secs="90">90 s</button><button data-secs="180">3 min</button></div>
+   <div class="tabs" aria-label="Choose a clip length"><button data-secs="15">15 s</button><button data-secs="30">30 s</button><button data-secs="45" aria-pressed="true">45 s</button><button data-secs="60">1 min</button><button data-secs="90">90 s</button><button data-secs="180">3 min</button></div>
    <div class="row spaced"><label for="extra">Time without speech</label><span class="fieldunit"><input class="numbox" id="extra" type="number" inputmode="numeric" min="0" max="86399" value="3" step="1" aria-describedby="errors">sec</span></div>
    <p class="tiny">Allow time for music, titles or a closing shot.</p>
    <div class="row spaced"><label for="speed">Words per minute</label><span class="fieldunit"><input class="numbox" id="speed" type="number" inputmode="decimal" min="1" max="1000" value="120" step="any" aria-describedby="errors"></span></div>
@@ -305,7 +305,7 @@ const label=(n,s,p)=>fmt(n)+' '+(n===1?s:p);
 const words=n=>label(n,'word','words');
 const sec=n=>label(n,'second','seconds');
 const script=$('copy'),target=$('target'),extra=$('extra'),speed=$('speed'),pace=$('pace');
-const example='The day before my talk, a friend asked what I wanted people to remember on the train home. I showed her twelve slides. She waited. It took me a minute to find the point. In the end, I kept one picture, a customer story, and a question. Who needs to hear this from you? On the train home, someone sent me a photo of a notebook. Under that question, she had written the name of the first person she would call in the morning.';
+const example=script.defaultValue;
 let lastText=null, tokens=[], raw='',prev='',preset='initial',observed=null,takes=[],revision=0,limit=0;
 function count(s){
  return [...s.matchAll(/\p{N}+(?:[.,:]\p{N}+)+(?:\p{L}+)?|[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:[’'‐‑-][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu)];
@@ -484,6 +484,7 @@ $('apply').onclick=()=>{if(applyReading(acc)){modal.close();$('summary').scrollI
 $('repeat').onclick=()=>{resetClock();$('start').focus()};
 window.addEventListener('pagehide',halt);
 script.value=example;update();
+document.querySelector('.layout').removeAttribute('inert');
 /* Only numbers explicitly passed by the caller are used. The draft stays private. */
 (() => {
   'use strict';

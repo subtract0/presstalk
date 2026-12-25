@@ -81,7 +81,8 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/spelling.css">
   <script src="/entry.js" defer></script>
-  <script src="/spelling.js" defer></script>
+  <script src="/spelling.js?v=2" defer></script>
+  <noscript><style>[inert] { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Zum Inhalt</a>
@@ -98,7 +99,7 @@
   <p class="eyebrow"><a href="/de/">PressTalk</a> / Eigennamen am Mac diktieren</p>
   <h1>Dein Mac schreibt<br><span>den Namen falsch?</span></h1>
   <p class="intro">Falls im Diktat immer wieder „Hanna Meier“ steht, obwohl du „Hannah Meyer“ meinst, hilft eine feste Ersetzung. Probiere sie hier mit einem eigenen Satz aus.</p>
-  <nav class="jump" aria-label="Abschnitte"><a href="#preview" id="try-link" hidden>Schreibweise testen</a><a href="#mac">macOS</a><a href="#presstalk">In PressTalk einrichten</a></nav>
+  <nav class="jump" aria-label="Abschnitte"><a href="#preview" id="try-link" inert>Schreibweise testen</a><a href="#mac">macOS</a><a href="#presstalk">In PressTalk einrichten</a></nav>
 </div>
 <aside class="sample" aria-label="Beispiel für einen Namen">
   <p class="eyebrow">Beispiel · Einladung</p>
@@ -106,7 +107,7 @@
   <p>Soll „Hanna“ an anderer Stelle stehen bleiben? Verwende den ganzen Namen als Regel.</p>
 </aside>
 <noscript><p class="guide-copy">Die Vorschau benötigt JavaScript. Die Anleitung unten funktioniert auch ohne JavaScript.</p></noscript>
-<section class="spelling-work" id="preview" aria-labelledby="preview-title" hidden>
+<section class="spelling-work" id="preview" aria-labelledby="preview-title" inert>
   <div class="spelling-top">
     <div>
       <h2 id="preview-title">Schreibweise testen</h2>
@@ -116,25 +117,26 @@
   </div>
   <div class="examples" role="group" aria-label="Beispiel laden">
     <span>Beispiele</span>
-    <button data-example="name" type="button">Name</button>
+    <button data-example="name" aria-pressed="true" type="button">Name</button>
     <button data-example="short" type="button">Kürzel</button>
     <button data-example="company" type="button">Produkt</button>
   </div>
   <div class="work-columns">
     <div class="rule-block">
       <label for="heard">So steht es im Diktat</label>
-      <textarea id="heard" rows="2" dir="auto" maxlength="8200" aria-describedby="variants" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no"></textarea>
+      <textarea id="heard" rows="2" dir="auto" maxlength="8200" aria-describedby="variants" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no">Hanna Meier
+Hanna Maier</textarea>
       <p class="caption" id="variants">Eine Variante pro Zeile. Verwende nur Ausdrücke, die wirklich vorkommen.</p>
       <label for="preferred">So soll es aussehen</label>
-      <input id="preferred" type="text" dir="auto" maxlength="400" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no">
+      <input id="preferred" value="Hannah Meyer" type="text" dir="auto" maxlength="400" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no">
     </div>
     <div class="out-block">
       <label for="sentence">Dein Beispielsatz</label>
-      <textarea id="sentence" dir="auto" rows="3" maxlength="4000" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no"></textarea>
+      <textarea id="sentence" dir="auto" rows="3" maxlength="4000" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no">Schick die Einladung an Hanna Meier. Hanna Schmidt kommt auch.</textarea>
       <div class="out-card">
         <h3>Nach der Ersetzung</h3>
-        <p id="result" dir="auto" translate="no"></p>
-        <p class="caption" id="feedback" aria-live="polite" role="status"></p>
+        <p id="result" dir="auto" translate="no">Schick die Einladung an <mark>Hannah Meyer</mark>. Hanna Schmidt kommt auch.</p>
+        <p class="caption" id="feedback" aria-live="polite" role="status">Eine Stelle geändert.</p>
       </div>
     </div>
   </div>
@@ -162,7 +164,7 @@
     <li>Gib unter <strong>Recognized phrases, one per line</strong> die tatsächlich erkannten Varianten ein, etwa „Hanna Meier“ und „Hanna Maier“, jeweils in einer eigenen Zeile.</li>
     <li>Klicke auf <strong>Save</strong>. Diktiere den ganzen Satz erneut. PressTalk ersetzt die gespeicherten Ausdrücke nach der Erkennung. Die Regel bleibt auf deinem Mac.</li>
   </ol>
-  <div class="word-export" id="parts" hidden>
+  <div class="word-export" id="parts" inert>
     <button class="word-link" id="copy-spelling" type="button">Schreibweise kopieren</button>
     <button class="word-link" id="copy-variants" type="button">Varianten kopieren</button>
     <span id="part-status" role="status"></span>

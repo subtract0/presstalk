@@ -81,7 +81,8 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/spelling.css">
   <script src="/entry.js" defer></script>
-  <script src="/spelling.js" defer></script>
+  <script src="/spelling.js?v=2" defer></script>
+  <noscript><style>[inert] { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -98,7 +99,7 @@
   <p class="eyebrow"><a href="/">PressTalk</a> / Custom words for Mac dictation</p>
   <h1>Mac dictation<br><span>got a name wrong?</span></h1>
   <p class="intro">Copy the name exactly as it appears in the transcript. Try the spelling you want to use instead. Here’s how to make that change stick on your Mac.</p>
-  <nav class="jump" aria-label="Sections"><a href="#preview" id="try-link" hidden>Try a spelling</a><a href="#mac">macOS</a><a href="#presstalk">Set up in PressTalk</a></nav>
+  <nav class="jump" aria-label="Sections"><a href="#preview" id="try-link" inert>Try a spelling</a><a href="#mac">macOS</a><a href="#presstalk">Set up in PressTalk</a></nav>
 </div>
 <aside class="sample" aria-label="Name example">
   <p class="eyebrow">Example · Invitation</p>
@@ -106,7 +107,7 @@
   <p>Want to keep “Hanna” in other sentences? Match the full name instead of just the first name.</p>
 </aside>
 <noscript><p class="guide-copy">The preview needs JavaScript. You can follow the written steps below without it.</p></noscript>
-<section class="spelling-work" id="preview" aria-labelledby="preview-title" hidden>
+<section class="spelling-work" id="preview" aria-labelledby="preview-title" inert>
   <div class="spelling-top">
     <div>
       <h2 id="preview-title">Try a spelling</h2>
@@ -116,25 +117,26 @@
   </div>
   <div class="examples" role="group" aria-label="Load an example">
     <span>Examples</span>
-    <button data-example="name" type="button">Name</button>
+    <button data-example="name" aria-pressed="true" type="button">Name</button>
     <button data-example="short" type="button">Acronym</button>
     <button data-example="company" type="button">Product</button>
   </div>
   <div class="work-columns">
     <div class="rule-block">
       <label for="heard">As it appears in the transcript</label>
-      <textarea id="heard" rows="2" dir="auto" maxlength="8200" aria-describedby="variants" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no"></textarea>
+      <textarea id="heard" rows="2" dir="auto" maxlength="8200" aria-describedby="variants" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no">Hanna Meier
+Hanna Maier</textarea>
       <p class="caption" id="variants">Add one variant per line. Include only phrases you actually see in your transcripts.</p>
       <label for="preferred">Preferred spelling</label>
-      <input id="preferred" type="text" dir="auto" maxlength="400" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no">
+      <input id="preferred" value="Hannah Meyer" type="text" dir="auto" maxlength="400" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no">
     </div>
     <div class="out-block">
       <label for="sentence">Your sentence</label>
-      <textarea id="sentence" dir="auto" rows="3" maxlength="4000" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no"></textarea>
+      <textarea id="sentence" dir="auto" rows="3" maxlength="4000" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" translate="no">Send the invitation to Hanna Meier. Hanna Smith is coming too.</textarea>
       <div class="out-card">
         <h3>After replacement</h3>
-        <p id="result" dir="auto" translate="no"></p>
-        <p class="caption" id="feedback" aria-live="polite" role="status"></p>
+        <p id="result" dir="auto" translate="no">Send the invitation to <mark>Hannah Meyer</mark>. Hanna Smith is coming too.</p>
+        <p class="caption" id="feedback" aria-live="polite" role="status">One change.</p>
       </div>
     </div>
   </div>
@@ -162,7 +164,7 @@
     <li>In <strong>Recognized phrases, one per line</strong>, enter the forms you actually see, such as “Hanna Meier” and “Hanna Maier”. Put each one on a separate line.</li>
     <li>Click <strong>Save</strong>. Dictate the full sentence again. PressTalk replaces saved phrases after recognition. Your rules stay on your Mac.</li>
   </ol>
-  <div class="word-export" id="parts" hidden>
+  <div class="word-export" id="parts" inert>
     <button class="word-link" id="copy-spelling" type="button">Copy spelling</button>
     <button class="word-link" id="copy-variants" type="button">Copy variants</button>
     <span id="part-status" role="status"></span>

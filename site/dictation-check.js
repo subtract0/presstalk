@@ -163,5 +163,6 @@
   window.addEventListener('pagehide', erase);
   window.addEventListener('pageshow', selectExample);
   selectExample();
+  panel.removeAttribute('inert');
   panel.hidden = false;
 })();

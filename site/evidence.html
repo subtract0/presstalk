@@ -82,7 +82,8 @@
   </script>
   <script src="/campaign.js" defer></script>
   <script src="/entry.js" defer></script>
-  <script src="/dictation-check.js" defer></script>
+  <script src="/dictation-check.js?v=2" defer></script>
+  <noscript><style>[inert] { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -103,7 +104,7 @@
       <p class="how">With <a href="/download.html">PressTalk</a>, hold Fn or your chosen shortcut while speaking. Release it when you finish. <a href="/mac-dictation/">Set up Apple Dictation or PressTalk</a>.</p>
       <a class="check-jump" href="#measurements">How we tested PressTalk <span aria-hidden="true">↓</span></a>
     </div>
-    <section class="check-paper" id="dictation-check" hidden aria-label="Compare dictation with a reference">
+    <section class="check-paper" id="dictation-check" inert aria-label="Compare dictation with a reference">
       <div class="check-line">
         <label for="check-example">Reference</label>
         <select id="check-example" autocomplete="off">
@@ -113,7 +114,7 @@
           <option value="own">Your own text</option>
         </select>
       </div>
-      <p id="check-prompt"></p>
+      <p id="check-prompt">I will send you the draft this afternoon.</p>
       <div id="check-personal" hidden>
         <label class="sr-only" for="check-original">Your reference text</label>
         <textarea id="check-original" rows="2" placeholder="Write your reference sentence first." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="check-info check-error"></textarea>

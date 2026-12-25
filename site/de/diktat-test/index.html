@@ -82,7 +82,8 @@
   </script>
   <script src="/campaign.js" defer></script>
   <script src="/entry.js" defer></script>
-  <script src="/dictation-check.js" defer></script>
+  <script src="/dictation-check.js?v=2" defer></script>
+  <noscript><style>[inert] { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Zum Inhalt</a>
@@ -103,7 +104,7 @@
       <p class="how">Halte mit <a href="/de/download.html">PressTalk</a> die Fn-Taste oder dein gewähltes Kürzel beim Sprechen gedrückt. Lass los, sobald du fertig bist. <a href="/de/diktieren-am-mac/">Mit Apple oder PressTalk einrichten</a>.</p>
       <a class="check-jump" href="#measurements">So haben wir PressTalk getestet <span aria-hidden="true">↓</span></a>
     </div>
-    <section class="check-paper" id="dictation-check" hidden aria-label="Diktat mit der Vorlage vergleichen">
+    <section class="check-paper" id="dictation-check" inert aria-label="Diktat mit der Vorlage vergleichen">
       <div class="check-line">
         <label for="check-example">Vorlage</label>
         <select id="check-example" autocomplete="off">
@@ -113,7 +114,7 @@
           <option value="own">Eigener Text</option>
         </select>
       </div>
-      <p id="check-prompt"></p>
+      <p id="check-prompt">Ich schicke dir den Entwurf heute Nachmittag.</p>
       <div id="check-personal" hidden>
         <label class="sr-only" for="check-original">Deine Vorlage</label>
         <textarea id="check-original" rows="2" placeholder="Schreibe zuerst deinen Beispielsatz." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="check-info check-error"></textarea>

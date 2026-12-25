@@ -59,7 +59,8 @@
   <link rel="preload" href="/fonts/archivo-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
-  <script src="/entry.js" defer></script>
+  <script src="/entry.js?v=2" defer></script>
+  <noscript><style>[inert] { display: none !important; }</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Zum Inhalt</a>
@@ -83,7 +84,7 @@
   <blockquote>„Ich hole den Schlüssel morgen um halb zehn ab und bringe dir die Unterlagen mit.“</blockquote>
   <p>Kontrolliere die Uhrzeit und den Satzschluss. Nimm im zweiten Durchgang einen Namen, den du oft schreibst.</p>
 </aside>
-<section class="compatibility" id="compatibility" aria-labelledby="check-title" hidden>
+<section class="compatibility" id="compatibility" aria-labelledby="check-title" inert>
   <div>
     <h2 id="check-title">Passt PressTalk zu meinem Mac?</h2>
     <p>Vergleiche deine Angaben mit den Systemanforderungen. Der Check läuft hier im Browser und liest dein Gerät nicht aus.</p>
@@ -97,7 +98,7 @@
         <select id="system"><option value="unknown">Weiß ich noch nicht</option><option value="14_or_later">14 oder neuer</option><option value="earlier">Älter als 14</option></select>
       </label>
     </div>
-    <p role="status" aria-live="polite"></p>
+    <p role="status" aria-live="polite">Öffne im Apple-Menü „Über diesen Mac“. Dort stehen der Chip und die macOS-Version.</p>
     <a data-next href="#apple" hidden>Weiter</a>
   </div>
 </section>

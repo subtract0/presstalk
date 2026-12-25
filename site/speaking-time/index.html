@@ -356,6 +356,10 @@ function action(b,tail){
  if(b){const strong=document.createElement('b');strong.textContent=b;node.append(strong)}
  node.append(document.createTextNode(tail));
 }
+function speakingBudget(n,p,t,e){
+ const voice=n*60/p, exact=voice+e;
+ return {voice,exact,limit:Math.floor((t-e)*p/60+1e-8),total:Math.ceil(exact-1e-8)};
+}
 function update(){
  if(script.value!==lastText){
   raw=script.value;lastText=raw;revision++;
@@ -380,8 +384,9 @@ function update(){
   action('','Check the highlighted time or pace.');
   limit=null;updateBar(0,0,0,100);showLimit();return
  }
- limit=Math.floor((t-e)*p/60+1e-8);
- const voice=n*60/p,exact=voice+e,total=Math.ceil(exact-1e-8),delta=limit-n,budget=Math.max(t,exact);
+ const estimate=speakingBudget(n,p,t,e);
+ limit=estimate.limit;
+ const {voice,exact,total}=estimate,delta=limit-n,budget=Math.max(t,exact);
  put('targetWords','Room for '+words(limit));
  put('usage','Target '+stamp(t)+(e?' · '+fmt(e)+' sec without speech':''));
  updateBar(e*100/budget,Math.min(voice,t-e)*100/budget,Math.max(0,exact-t)*100/budget,t*100/budget);
@@ -479,6 +484,40 @@ $('apply').onclick=()=>{if(applyReading(acc)){modal.close();$('summary').scrollI
 $('repeat').onclick=()=>{resetClock();$('start').focus()};
 window.addEventListener('pagehide',halt);
 script.value=example;update();
+/* Only numbers explicitly passed by the caller are used. The draft stays private. */
+(() => {
+  'use strict';
+  try {
+    const context = document.modelContext || navigator.modelContext;
+    if (typeof context?.registerTool !== 'function') return;
+    const fields = {
+      words: {type: 'integer', minimum: 0, maximum: 1000000, description: 'Word count. Never send the text itself.'},
+      words_per_minute: {type: 'number', minimum: 1, maximum: 1000, description: 'Speaking rate including breathing pauses.'},
+      target_seconds: {type: 'integer', minimum: 1, maximum: 86400, description: 'Entire time slot in seconds.'},
+      extra_seconds: {type: 'integer', minimum: 0, maximum: 86399, description: 'Time without speech within that slot. Use 0 for none.'}
+    };
+    const tool = {
+      name: 'estimate_speaking_time',
+      description: 'Calculate speech length, word budget and how many words to cut. Only numeric arguments are accepted. Enter words per minute explicitly. 120 is an example, not a measured pace.',
+      inputSchema: {type: 'object', additionalProperties: false, properties: fields, required: Object.keys(fields)},
+      annotations: {readOnlyHint: true, consequentialHint: false},
+      async execute(input) {
+        const valid = input && typeof input === 'object' && !Array.isArray(input) &&
+          Object.keys(input).length === Object.keys(fields).length &&
+          Object.entries(fields).every(([key, spec]) => Object.prototype.hasOwnProperty.call(input, key) &&
+            Number.isFinite(input[key]) && input[key] >= spec.minimum && input[key] <= spec.maximum &&
+            (spec.type !== 'integer' || Number.isInteger(input[key])));
+        if (!valid || input.extra_seconds >= input.target_seconds)
+          return {error: 'Supply valid numeric fields and leave time for speech.'};
+        const {words:n, words_per_minute:p, target_seconds:t, extra_seconds:e} = input;
+        const {total, limit} = speakingBudget(n, p, t, e);
+        return {total_seconds: total, max_words: limit, fits: n <= limit, words_to_cut: Math.max(0, n-limit),
+                spare_words: Math.max(0, limit-n), calculator: document.querySelector('link[rel=canonical]').href};
+      }
+    };
+    Promise.resolve(context.registerTool(tool)).catch(() => {});
+  } catch { /* The conventional calculator works without WebMCP. */ }
+})();
 </script>
 </body>
 </html>

@@ -83,6 +83,24 @@
   <blockquote>“I’ll pick up the key tomorrow at nine thirty and bring you the paperwork.”</blockquote>
   <p>Check the time and the punctuation. Try a name you write often on your second pass.</p>
 </aside>
+<section class="compatibility" id="compatibility" aria-labelledby="check-title" hidden>
+  <div>
+    <h2 id="check-title">Will PressTalk run on my Mac?</h2>
+    <p>Compare your selections with the system requirements. This check runs in your browser without inspecting your device.</p>
+  </div>
+  <div>
+    <div class="check-fields">
+      <label>Chip or processor
+        <select id="chip"><option value="unknown">Not sure</option><option value="apple_silicon">Apple M1 or later</option><option value="intel">Intel</option></select>
+      </label>
+      <label>macOS
+        <select id="system"><option value="unknown">Not sure</option><option value="14_or_later">14 or later</option><option value="earlier">Earlier than 14</option></select>
+      </label>
+    </div>
+    <p role="status" aria-live="polite"></p>
+    <a data-next href="#apple" hidden>Next step</a>
+  </div>
+</section>
 <div class="steps">
 <section id="apple">
   <p class="step-no">01 / macOS</p><h2>Start with your Mac</h2>

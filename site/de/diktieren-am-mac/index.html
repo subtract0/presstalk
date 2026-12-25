@@ -83,6 +83,24 @@
   <blockquote>„Ich hole den Schlüssel morgen um halb zehn ab und bringe dir die Unterlagen mit.“</blockquote>
   <p>Kontrolliere die Uhrzeit und den Satzschluss. Nimm im zweiten Durchgang einen Namen, den du oft schreibst.</p>
 </aside>
+<section class="compatibility" id="compatibility" aria-labelledby="check-title" hidden>
+  <div>
+    <h2 id="check-title">Passt PressTalk zu meinem Mac?</h2>
+    <p>Vergleiche deine Angaben mit den Systemanforderungen. Der Check läuft hier im Browser und liest dein Gerät nicht aus.</p>
+  </div>
+  <div>
+    <div class="check-fields">
+      <label>Chip oder Prozessor
+        <select id="chip"><option value="unknown">Weiß ich noch nicht</option><option value="apple_silicon">Apple ab M1</option><option value="intel">Intel</option></select>
+      </label>
+      <label>macOS
+        <select id="system"><option value="unknown">Weiß ich noch nicht</option><option value="14_or_later">14 oder neuer</option><option value="earlier">Älter als 14</option></select>
+      </label>
+    </div>
+    <p role="status" aria-live="polite"></p>
+    <a data-next href="#apple" hidden>Weiter</a>
+  </div>
+</section>
 <div class="steps">
 <section id="apple">
   <p class="step-no">01 / macOS</p><h2>Ohne etwas zu installieren</h2>

@@ -54,5 +54,37 @@
   "evidence": "https://presstalk.app/evidence.html",
   "privacy": "https://github.com/subtract0/presstalk/blob/main/docs/PRIVACY.md",
   "support": "https://github.com/subtract0/presstalk/blob/main/docs/SUPPORT.md",
-  "source": "https://github.com/subtract0/presstalk"
+  "source": "https://github.com/subtract0/presstalk",
+  "installOptions": {
+    "manual": "Use the download and setup page for your language.",
+    "homebrewRecipe": "https://github.com/subtract0/homebrew-presstalk/blob/main/Casks/presstalk.rb",
+    "homebrewCommands": [
+      "brew tap subtract0/presstalk",
+      "brew install --cask presstalk"
+    ]
+  },
+  "browserTools": [
+    {
+      "name": "presstalk_mac_compatibility",
+      "supportedOn": "Mac dictation guides, home and download pages in WebMCP-enabled browsers",
+      "mode": "read only",
+      "inputs": [
+        "chip",
+        "macos"
+      ],
+      "purpose": "Check the published requirements using explicit values. Does not read the computer or install software."
+    },
+    {
+      "name": "estimate_speaking_time",
+      "supportedOn": "Speaking time calculator pages in WebMCP-enabled browsers",
+      "mode": "read only",
+      "inputs": [
+        "words",
+        "words_per_minute",
+        "target_seconds",
+        "extra_seconds"
+      ],
+      "purpose": "Calculate required time and words to cut using numbers only. Cannot read or edit the script."
+    }
+  ]
 }

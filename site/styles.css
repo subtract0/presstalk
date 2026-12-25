@@ -312,3 +312,19 @@ details[open] summary::after { content: "−"; }
   :lang(de) .hero h1 { font-size: clamp(38px, 13.1vw, 82px); }
   .guide h1 { font-size: clamp(32px, 9.55vw, 58px); }
 }
+
+
+/* No device probing. The check is an explicit comparison of user selections. */
+.compatibility { grid-column: 1/-1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: start; gap: 7%; margin: 24px 0 0; padding: clamp(20px, 3.2vw, 40px); border: 1px solid var(--line); border-radius: 22px; background: white; }
+.compatibility h2 { font-size: clamp(25px, 2.45vw, 34px); margin: 0 0 10px; }
+.compatibility p { font-size: 16px; color: var(--copy); }
+.compatibility [role=status] { margin: 15px 0 8px; }
+.check-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.check-fields label { font-size: 14px; font-weight: 600; }
+.check-fields select { width: 100%; padding: 10px; margin-top: 6px; min-height: 45px; font: 16px var(--body); border-radius: 9px; border: 1px solid #93988d; background: var(--paper); color: var(--ink); }
+.brew-info { margin: 12px 0 30px; border: 1px solid var(--line); background: white; border-radius: 15px; padding: 4px 18px; }
+.brew-info summary { font-size: 17px; }
+.brew-info p { font-size: 16px; }
+.brew-info pre { margin: 10px 0; padding: 15px; color: var(--ink); background: var(--paper); border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+@media (max-width: 930px) { .compatibility { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 520px) { .check-fields { grid-template-columns: minmax(0, 1fr); } }

@@ -12,6 +12,7 @@ The trial lasts three days from the first successful dictation. It needs no acco
 - [Mac dictation and offline test](https://presstalk.app/mac-dictation/)
 - [Tests, methods and limitations](https://presstalk.app/evidence.html)
 - [Privacy](https://github.com/subtract0/presstalk/blob/main/docs/PRIVACY.md)
+- [Homebrew cask and checksum](https://github.com/subtract0/homebrew-presstalk/blob/main/Casks/presstalk.rb)
 - [Support](https://github.com/subtract0/presstalk/blob/main/docs/SUPPORT.md)
 
 ## Deutsch

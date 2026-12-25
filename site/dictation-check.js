@@ -229,6 +229,8 @@
   });
   window.addEventListener('pagehide', erase);
   window.addEventListener('pageshow', selectExample);
+  // Only a fixed link selects this mode. Text is pasted by the visitor.
+  if (window.location.hash === '#check-personal') mode.value = 'own';
   selectExample();
   panel.removeAttribute('inert');
   panel.hidden = false;

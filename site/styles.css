@@ -245,7 +245,10 @@ details[open] summary::after { content: "−"; }
 .hero-copy .handoff, .campaign-intro .handoff { display: none; }
 .read-guide { margin: 15px 0 25px; font-size: 15px; }
 .pathways h2 { font-size: clamp(29px, 3.5vw, 48px); line-height: 1.1; letter-spacing: -.05em; }
-.paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+@media (min-width: 1150px) {
+  .paths { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .paths > a { display: flex; flex-direction: column; padding: clamp(21px, 2.4vw, 32px); text-decoration: none; border: 1px solid var(--line); border-radius: 20px; }
 .paths > a:hover, .paths > a:focus-visible { background: white; border-color: var(--green); }
 .paths h3 { font-size: 23px; letter-spacing: -.04em; line-height: 1.13; }

@@ -233,12 +233,14 @@ def main():
                           and n.get('url')==address for n in entry.nodes),entry.path,'missing free preview')
                 check({'preview','heard','preferred','sentence','result','mac','presstalk'} <= entry.ids,
                       entry.path,'missing spelling preview or setup steps')
+                check({fact['dictationTest'],fact['dictationTest']+'#check-personal'} <= entry.anchors,
+                      entry.path,'missing localised routes from custom spelling to the two-take test')
             if key == 'dictationTest':
                 check(any(n['@type']=='WebApplication' and n.get('isAccessibleForFree') is True
                           and n.get('url')==address for n in entry.nodes),entry.path,'missing free text comparison')
                 check({'dictation-check','check-heard','check-original','check-run','check-diff','measurements',
                        'check-session','check-again','check-first','check-second','check-change','check-forget',
-                       'check-install','check-prepare','check-pair','check-previous','check-instruction'} <= entry.ids,
+                       'check-install','check-prepare','check-pair','check-previous','check-instruction','check-personal'} <= entry.ids,
                       entry.path,'missing comparison or measurement section')
                 check(address in pages[urlsplit(fact['download']).path].anchors,
                       entry.path,'missing route after installation')

@@ -139,6 +139,7 @@
   copyResult.addEventListener('click', () => copy('sentence'));
   copySpelling.addEventListener('click', () => copy('spelling'));
   copyVariants.addEventListener('click', () => copy('variants'));
+  window.addEventListener('pagehide', () => load(null));
   load('name');
   for (const section of [panel, byId('try-link'), byId('parts')]) {
     section.removeAttribute('inert');

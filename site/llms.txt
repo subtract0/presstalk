@@ -4,6 +4,8 @@
 
 The trial lasts three days from the first successful dictation. It needs no account or card and ends automatically. A Mac licence is a one-time purchase. Check the relevant local licence page for current terms. Insertion uses the standard macOS clipboard, so Handoff, clipboard managers and the destination app matter for privacy.
 
+Minimum requirements do not guarantee insertion in every field. The published tests do not establish end-to-end insertion on macOS 27. Test a sentence in the intended app before purchasing.
+
 ## Product
 - [Product facts in JSON](https://presstalk.app/product.json)
 - [PressTalk for Mac](https://presstalk.app/)

@@ -21,6 +21,22 @@ This public repository hosts the website, customer downloads and historical sour
 Current app development is maintained privately; the source here does not
 represent the implementation of every later binary release.
 
+## Try a sentence on your Mac
+
+Dictate a reply you would actually send. Check the names and the words that
+change its meaning. The browser tools below work without an account. They
+compare or time text locally and never request your microphone.
+
+| English | Deutsch |
+|---|---|
+| [Check your Mac and test offline dictation](https://presstalk.app/mac-dictation/) | [Mac prüfen und offline diktieren](https://presstalk.app/de/diktieren-am-mac/) |
+| [Find missing or changed words](https://presstalk.app/evidence.html) | [Einen Satz diktieren und vergleichen](https://presstalk.app/de/diktat-test/) |
+| [Try a custom spelling for a name](https://presstalk.app/dictation-custom-words/) | [Eigennamen und Kürzel richtig schreiben](https://presstalk.app/de/diktat-eigennamen/) |
+| [Time a script or a talk](https://presstalk.app/speaking-time/) | [Redezeit berechnen und Sprechtempo messen](https://presstalk.app/de/sprechtempo/) |
+
+For assistants and integrations, [product.json](https://presstalk.app/product.json)
+lists the published Mac requirements, trial terms, current links and browser tools.
+
 ## Where things are
 
 | | |

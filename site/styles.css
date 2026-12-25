@@ -58,7 +58,7 @@ h1, h2 { text-wrap: balance; }
 .window-dot { width: 8px; height: 8px; border: 1px solid #d4d5ce; border-radius: 50%; }
 .window-title { position: absolute; left: 50%; transform: translateX(-50%); color: #6a6e61; font-size: 11px; }
 .mail-detail { font-size: 12px; margin-inline: 20px; padding: 8px 0; border-bottom: 1px solid #f0f0ec; color: #606457; }
-.mail-detail span { color: #818577; display: inline-block; width: 50px; }
+.mail-detail span { color: #646959; display: inline-block; width: 50px; }
 .message-body { position: relative; min-height: 139px; padding: 25px 20px; font-size: 18px; line-height: 1.65; letter-spacing: -0.35px; }
 .demo-result { visibility: hidden; }
 .demo-caret { display: inline-block; height: 20px; width: 2px; background: var(--accent); vertical-align: -3px; margin-left: 2px; }
@@ -67,7 +67,7 @@ h1, h2 { text-wrap: balance; }
 .demo-canvas[data-phase="listening"] .demo-caret,
 .demo-canvas[data-phase="processing"] .demo-caret { position: absolute; top: 29px; left: 20px; }
 .speech-bubble { position: absolute; top: 228px; right: -2%; max-width: 79%; background: #e9ede3; color: #3e4a35; border: 1px solid #dae1d2; border-radius: 14px 14px 3px 14px; padding: 15px 19px; box-shadow: 0 9px 18px -10px #5c715130; transform: rotate(2deg); font-size: 15px; line-height: 1.5; transition: opacity 220ms ease, transform 220ms ease; }
-.speech-label { display: block; text-transform: uppercase; font-size: 9px; font-weight: 600; letter-spacing: 0.09em; color: #627151; margin-bottom: 4px; }
+.speech-label { display: block; text-transform: uppercase; font-size: 9px; font-weight: 600; letter-spacing: 0.09em; color: #536145; margin-bottom: 4px; }
 .demo-canvas[data-phase="ready"] .speech-bubble { opacity: 0; transform: translateY(5px) rotate(2deg); }
 .gesture-row { position: absolute; left: 15%; bottom: 19px; display: flex; align-items: center; gap: 28px; }
 .fn-key { width: 92px; height: 87px; border: 1px solid #d3d4cd; border-radius: 13px; background: linear-gradient(145deg, #fff, #f2f3ee); box-shadow: 0 7px 0 #c3c5ba, 0 9px 0 1px #b2b5a8, 0 20px 25px -8px #3e44282b, inset 0 0 0 5px #fafbf7; position: relative; transform: rotate(-7deg); transition: transform 140ms ease, box-shadow 140ms ease; }

@@ -32,6 +32,7 @@ class Document(HTMLParser):
         self.ids = set()
         self.lang = ''
         self.canon = []
+        self.catalogs = []
         self.alternates = {}
         self.links = []
         self.anchors = set()
@@ -51,6 +52,8 @@ class Document(HTMLParser):
         if tag == 'html':
             self.lang = a.get('lang')
         if tag == 'link':
+            if a.get('rel') == 'ai-catalog':
+                self.catalogs.append(urljoin(BASE + self.path, a.get('href', '')))
             if a.get('rel') == 'canonical':
                 self.canon.append(a.get('href'))
             if a.get('rel') == 'alternate' and 'hreflang' in a:
@@ -85,6 +88,67 @@ class Document(HTMLParser):
             self.title += data
         if self.active_json:
             self.nodes.extend(json.loads(data)['@graph'])
+
+
+def check_catalog(pages, facts):
+    """Keep local task descriptions, example inputs and actual destinations in sync."""
+    location = '/.well-known/ai-catalog.json'
+    for path, doc in pages.items():
+        if path not in EXCLUDE:
+            check(doc.catalogs == [BASE + location], path, 'missing or duplicated catalog link')
+    catalog = json.loads(local(location).read_text(encoding='utf-8'))
+    check(catalog.get('specVersion') == '1.0', location, 'unexpected format')
+    entries = catalog['entries']
+    ids, targets, tools = set(), set(), set()
+    expected_tools = {item['name']: item['inputs'] for item in facts['browserTools']}
+    for entry in entries:
+        ident = entry['identifier']
+        check(ident.startswith('urn:air:presstalk.app:') and ident not in ids, location, 'invalid identifier '+ident)
+        ids.add(ident)
+        check(entry['type'] == 'application/json' and entry.get('displayName') and entry.get('description'),
+              ident, 'missing resource type or description')
+        queries = entry['representativeQueries']
+        check(2 <= len(queries) <= 5 and all(isinstance(q,str) and q.strip() for q in queries),
+              ident, 'expected natural-language examples')
+        check(('url' in entry) != ('data' in entry), ident, 'expected exactly one resource')
+        if 'url' in entry:
+            check(entry['url'] == BASE+'/product.json' and ident.endswith(':product'), ident, 'unexpected facts URL')
+            targets.add(entry['url'])
+            continue
+        data = entry['data']
+        page = data['page']
+        targets.add(page)
+        for field in data.values():
+            if not isinstance(field,str) or not field.startswith(('https:', 'http:')):
+                continue
+            u = urlsplit(field)
+            check(field.startswith(BASE+'/') and not u.query and local(field).is_file(),
+                  ident, 'missing or non-local resource '+field)
+            if u.path == '/product.json':
+                continue
+            doc = pages.get(u.path)
+            check(doc and doc.lang == data['language'] and (not u.fragment or u.fragment in doc.ids),
+                  ident, 'wrong locale or section '+field)
+        tool = data.get('webMCP')
+        if tool:
+            tools.add(tool['name'])
+            schema = tool['inputSchema']
+            names = expected_tools.get(tool['name'], [])
+            check(tool.get('readOnly') and tool.get('optional') and entry.get('capabilities') == [tool['name']],
+                  ident, 'misleading tool description')
+            check(schema.get('additionalProperties') is False and schema['required'] == names
+                  and set(schema['properties']) == set(tool['example']) == set(names),
+                  ident, 'tool schema and product inputs disagree')
+            check(data['language'] in facts['pages'] and
+                  page == facts['pages'][data['language']].get(
+                      'dictationGuide' if tool['name'] == 'presstalk_mac_compatibility'
+                      else 'freeSpeakingTimeCalculator'), ident, 'incorrect browser tool destination')
+    expected = {BASE+'/product.json'} | {
+        locale[k] for locale in facts['pages'].values()
+        for k in ('dictationGuide','dictationTest','customVocabularyGuide','freeSpeakingTimeCalculator','download')
+    }
+    check(targets == expected and len(entries) == len(expected), location, 'missing or duplicate task')
+    check(tools == set(expected_tools), location, 'missing or unknown browser tool')
 
 
 def main():
@@ -165,6 +229,7 @@ def main():
                       entry.path,'missing comparison or measurement section')
                 check(address in pages[urlsplit(fact['download']).path].anchors,
                       entry.path,'missing route after installation')
+    check_catalog(pages, meta)
     for link in re.findall(r'\]\((https://presstalk.app/[^)]+)\)',(SITE/'llms.txt').read_text()):
         check(local(link).is_file(),'llms.txt','missing resource '+link)
     for error in errors:

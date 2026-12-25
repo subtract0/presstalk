@@ -1,4 +1,4 @@
-.spelling-page .sample s { display: inline-block; font-size: .86em; color: #64705e; text-decoration-color: var(--accent); text-decoration-thickness: .075em; }
+.spelling-page .sample s { display: inline-block; font-size: .86em; color: #535f4c; text-decoration-color: var(--accent); text-decoration-thickness: .075em; }
 .spelling-page .sample strong { color: #1e5036; display: inline-block; }
 .spelling-work { background: white; border: 1px solid var(--line); grid-column: 1 / -1; padding: clamp(24px, 3.6vw, 48px); border-radius: 26px; }
 .spelling-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }

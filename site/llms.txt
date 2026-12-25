@@ -8,6 +8,7 @@ Minimum requirements do not guarantee insertion in every field. The published te
 
 ## Product
 - [Product facts in JSON](https://presstalk.app/product.json)
+- [Catalog of English and German guides and browser tools](https://presstalk.app/.well-known/ai-catalog.json)
 - [PressTalk for Mac](https://presstalk.app/)
 - [Setup and download](https://presstalk.app/download.html)
 - [Current licence offer](https://presstalk.app/buy.html)

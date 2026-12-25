@@ -1,0 +1,413 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:product",
+      "displayName": "PressTalk for Mac · Product facts",
+      "type": "application/json",
+      "url": "https://presstalk.app/product.json",
+      "description": "System requirements, offline setup, clipboard use, personal vocabulary, trial terms and current Mac licence offers. Includes links for Germany and English speakers.",
+      "representativeQueries": [
+        "Does PressTalk work offline on a MacBook?",
+        "Wann beginnen die drei kostenlosen Tage bei PressTalk?",
+        "How much does a PressTalk Mac licence cost?",
+        "Bleibt mein Diktat auf dem Mac?"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:dictate-de",
+      "displayName": "Diktieren am Mac und MacBook",
+      "type": "application/json",
+      "description": "Einrichtung von Apple Diktat und PressTalk. Der Kompatibilitätstest prüft die angegebenen Daten zum Mac. Die Anleitung zeigt, wie man ein Diktat ohne WLAN ausprobiert.",
+      "representativeQueries": [
+        "Wie kann ich am Mac ohne WLAN diktieren?",
+        "Funktioniert PressTalk auf meinem MacBook mit Apple Silicon?",
+        "Was kann ich tun, wenn mein Diktat nicht eingefügt wird?"
+      ],
+      "capabilities": [
+        "presstalk_mac_compatibility"
+      ],
+      "data": {
+        "language": "de",
+        "page": "https://presstalk.app/de/diktieren-am-mac/",
+        "requirements": "https://presstalk.app/de/diktieren-am-mac/#compatibility",
+        "appleDictation": "https://presstalk.app/de/diktieren-am-mac/#apple",
+        "requirementsSource": "https://presstalk.app/product.json",
+        "trialSetup": "https://presstalk.app/de/download.html",
+        "webMCP": {
+          "name": "presstalk_mac_compatibility",
+          "optional": true,
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "chip",
+              "macos"
+            ],
+            "properties": {
+              "chip": {
+                "type": "string",
+                "enum": [
+                  "apple_silicon",
+                  "intel",
+                  "unknown"
+                ]
+              },
+              "macos": {
+                "type": "string",
+                "enum": [
+                  "14_or_later",
+                  "earlier",
+                  "unknown"
+                ]
+              }
+            }
+          },
+          "example": {
+            "chip": "apple_silicon",
+            "macos": "14_or_later"
+          },
+          "limits": "Nur ausdrücklich angegebene Mac-Daten. Keine Geräteerkennung oder Installation."
+        }
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:dictate-en",
+      "displayName": "Set up dictation on a Mac",
+      "type": "application/json",
+      "description": "Set up Apple Dictation or PressTalk and test a sentence offline. Check PressTalk requirements with the chip and macOS version you provide.",
+      "representativeQueries": [
+        "How do I dictate without Wi-Fi on my Mac?",
+        "Will PressTalk work with my MacBook and macOS version?",
+        "What can I check if my Mac stops inserting dictation?"
+      ],
+      "capabilities": [
+        "presstalk_mac_compatibility"
+      ],
+      "data": {
+        "language": "en",
+        "page": "https://presstalk.app/mac-dictation/",
+        "requirements": "https://presstalk.app/mac-dictation/#compatibility",
+        "appleDictation": "https://presstalk.app/mac-dictation/#apple",
+        "requirementsSource": "https://presstalk.app/product.json",
+        "trialSetup": "https://presstalk.app/download.html",
+        "webMCP": {
+          "name": "presstalk_mac_compatibility",
+          "optional": true,
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "chip",
+              "macos"
+            ],
+            "properties": {
+              "chip": {
+                "type": "string",
+                "enum": [
+                  "apple_silicon",
+                  "intel",
+                  "unknown"
+                ]
+              },
+              "macos": {
+                "type": "string",
+                "enum": [
+                  "14_or_later",
+                  "earlier",
+                  "unknown"
+                ]
+              }
+            }
+          },
+          "example": {
+            "chip": "apple_silicon",
+            "macos": "14_or_later"
+          },
+          "limits": "Uses explicitly supplied Mac details. No device detection or installation."
+        }
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:spelling-de",
+      "displayName": "Eigennamen und Kürzel beim Diktieren",
+      "type": "application/json",
+      "description": "Eine Schreibweise im Browser ausprobieren und in das persönliche Wörterbuch von PressTalk übertragen. Die Vorschau arbeitet direkt auf der Seite.",
+      "representativeQueries": [
+        "Mein Mac schreibt beim Diktieren den Kundennamen falsch. Was kann ich tun?",
+        "Wie speichere ich eine Abkürzung für mein Diktat in PressTalk?"
+      ],
+      "data": {
+        "language": "de",
+        "page": "https://presstalk.app/de/diktat-eigennamen/",
+        "preview": "https://presstalk.app/de/diktat-eigennamen/#preview",
+        "appleDictation": "https://presstalk.app/de/diktat-eigennamen/#mac",
+        "personalVocabulary": "https://presstalk.app/de/diktat-eigennamen/#presstalk",
+        "compareOutput": "https://presstalk.app/de/diktat-test/#dictation-check",
+        "mode": "local-text-preview",
+        "automaticChangesToMac": false,
+        "example": {
+          "recognized": "Press Talk",
+          "preferred": "PressTalk"
+        }
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:spelling-en",
+      "displayName": "Custom spelling for dictated names",
+      "type": "application/json",
+      "description": "Preview exact phrase replacements in the browser. Learn how to save a preferred spelling in PressTalk for Mac.",
+      "representativeQueries": [
+        "How can I stop dictation misspelling a client’s name?",
+        "Can I add a product name or acronym to my personal vocabulary?"
+      ],
+      "data": {
+        "language": "en",
+        "page": "https://presstalk.app/dictation-custom-words/",
+        "preview": "https://presstalk.app/dictation-custom-words/#preview",
+        "appleDictation": "https://presstalk.app/dictation-custom-words/#mac",
+        "personalVocabulary": "https://presstalk.app/dictation-custom-words/#presstalk",
+        "compareOutput": "https://presstalk.app/evidence.html#dictation-check",
+        "mode": "local-text-preview",
+        "automaticChangesToMac": false,
+        "example": {
+          "recognized": "Press Talk",
+          "preferred": "PressTalk"
+        }
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:test-de",
+      "displayName": "Diktierfunktion mit einem eigenen Satz testen",
+      "type": "application/json",
+      "description": "Vergleicht eine Vorlage mit dem eingefügten Diktat und markiert ausgelassene, zusätzliche oder geänderte Wörter. Die Seite nimmt kein Audio auf.",
+      "representativeQueries": [
+        "Wie teste ich die Diktierfunktion am Mac?",
+        "Welche Wörter hat mein Diktat ausgelassen?",
+        "Wie wurde die deutsche Spracherkennung von PressTalk geprüft?"
+      ],
+      "data": {
+        "language": "de",
+        "page": "https://presstalk.app/de/diktat-test/",
+        "compareText": "https://presstalk.app/de/diktat-test/#dictation-check",
+        "testMethod": "https://presstalk.app/de/diktat-test/#measurements",
+        "correctNames": "https://presstalk.app/de/diktat-eigennamen/#preview",
+        "mode": "local-text-comparison",
+        "maxWordsPerText": 120,
+        "recordsAudio": false,
+        "example": {
+          "reference": "Ich schicke dir den Entwurf heute Nachmittag.",
+          "dictated": "Ich schicke dir den Entwurf morgen Nachmittag."
+        }
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:test-en",
+      "displayName": "Compare a dictated sentence",
+      "type": "application/json",
+      "description": "Check which words were omitted, added or changed. The comparison runs in the browser and does not record audio. Includes the PressTalk test method.",
+      "representativeQueries": [
+        "How do I test the accuracy of dictation on my Mac?",
+        "Which words changed between my script and the transcript?",
+        "How was PressTalk tested?"
+      ],
+      "data": {
+        "language": "en",
+        "page": "https://presstalk.app/evidence.html",
+        "compareText": "https://presstalk.app/evidence.html#dictation-check",
+        "testMethod": "https://presstalk.app/evidence.html#measurements",
+        "correctNames": "https://presstalk.app/dictation-custom-words/#preview",
+        "mode": "local-text-comparison",
+        "maxWordsPerText": 120,
+        "recordsAudio": false,
+        "example": {
+          "reference": "I will send the draft today.",
+          "dictated": "I will send the draft tomorrow."
+        }
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:time-de",
+      "displayName": "Redezeit berechnen und Sprechtempo messen",
+      "type": "application/json",
+      "description": "Redezeit aus Wortzahl, Tempo und Pausen abschätzen. Die eigene Leseprobe hilft bei der Planung. Das Browserwerkzeug für Assistenten nimmt nur Zahlen entgegen.",
+      "representativeQueries": [
+        "Wie lange dauert mein Vortrag bei 900 Wörtern?",
+        "Wie viele Wörter muss ich kürzen, damit meine Rede in fünf Minuten passt?",
+        "Wie messe ich mein eigenes Sprechtempo?"
+      ],
+      "capabilities": [
+        "estimate_speaking_time"
+      ],
+      "data": {
+        "language": "de",
+        "page": "https://presstalk.app/de/sprechtempo/",
+        "webMCP": {
+          "name": "estimate_speaking_time",
+          "optional": true,
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "words",
+              "words_per_minute",
+              "target_seconds",
+              "extra_seconds"
+            ],
+            "properties": {
+              "words": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "words_per_minute": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "target_seconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 86400
+              },
+              "extra_seconds": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 86399
+              }
+            }
+          },
+          "example": {
+            "words": 900,
+            "words_per_minute": 120,
+            "target_seconds": 420,
+            "extra_seconds": 30
+          },
+          "limits": "Nur Zahlen. Die Zeit ohne Sprache muss kürzer als die Gesamtzeit sein. Der Text bleibt außerhalb des Werkzeugs."
+        }
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:time-en",
+      "displayName": "Estimate speaking time",
+      "type": "application/json",
+      "description": "Calculate talk length from word count, speaking pace and pauses or time a reading sample. The tool for browser assistants accepts numbers only.",
+      "representativeQueries": [
+        "How long will it take to deliver a 900-word speech?",
+        "How many words should I cut for a five-minute talk?",
+        "How do I measure my speaking pace?"
+      ],
+      "capabilities": [
+        "estimate_speaking_time"
+      ],
+      "data": {
+        "language": "en",
+        "page": "https://presstalk.app/speaking-time/",
+        "webMCP": {
+          "name": "estimate_speaking_time",
+          "optional": true,
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "words",
+              "words_per_minute",
+              "target_seconds",
+              "extra_seconds"
+            ],
+            "properties": {
+              "words": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "words_per_minute": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "target_seconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 86400
+              },
+              "extra_seconds": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 86399
+              }
+            }
+          },
+          "example": {
+            "words": 900,
+            "words_per_minute": 120,
+            "target_seconds": 420,
+            "extra_seconds": 30
+          },
+          "limits": "Numbers only. Time without speech must be shorter than the entire slot. The tool has no access to the script."
+        }
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:setup-de",
+      "displayName": "PressTalk für Mac einrichten",
+      "type": "application/json",
+      "description": "Anleitung zum Laden und Installieren per DMG oder Homebrew. Die Seite erklärt die Einrichtung und den ersten kostenlosen Test.",
+      "representativeQueries": [
+        "Wo finde ich den Download von PressTalk für macOS?",
+        "Wie installiere ich PressTalk mit Homebrew?"
+      ],
+      "data": {
+        "language": "de",
+        "page": "https://presstalk.app/de/download.html",
+        "minimumRequirements": "https://presstalk.app/de/diktieren-am-mac/#compatibility",
+        "checkFirstResult": "https://presstalk.app/de/diktat-test/#dictation-check",
+        "offer": "https://presstalk.app/de/buy.html",
+        "formats": [
+          "DMG",
+          "Homebrew"
+        ],
+        "automaticInstallation": false,
+        "automaticPurchase": false
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:presstalk.app:setup-en",
+      "displayName": "Install PressTalk for Mac",
+      "type": "application/json",
+      "description": "Setup steps for the Mac installer or Homebrew, including the first dictation and trial terms.",
+      "representativeQueries": [
+        "Where can I download PressTalk for Mac?",
+        "How do I install PressTalk using Homebrew?"
+      ],
+      "data": {
+        "language": "en",
+        "page": "https://presstalk.app/download.html",
+        "minimumRequirements": "https://presstalk.app/mac-dictation/#compatibility",
+        "checkFirstResult": "https://presstalk.app/evidence.html#dictation-check",
+        "offer": "https://presstalk.app/buy.html",
+        "formats": [
+          "DMG",
+          "Homebrew"
+        ],
+        "automaticInstallation": false,
+        "automaticPurchase": false
+      }
+    }
+  ]
+}

@@ -36,6 +36,11 @@ compare or time text locally and never request your microphone.
 
 For assistants and integrations, [product.json](https://presstalk.app/product.json)
 lists the published Mac requirements, trial terms, current links and browser tools.
+The [resource catalog](https://presstalk.app/.well-known/ai-catalog.json) maps
+English and German questions to the relevant guide, example or calculator.
+It includes sample inputs for the two optional read-only WebMCP tools. The
+compatibility check accepts a chip category and macOS range. The speaking-time
+calculator accepts numbers only. Both guides also work with ordinary browser controls.
 
 ## Where things are
 

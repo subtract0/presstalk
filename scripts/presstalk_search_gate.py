@@ -30,6 +30,7 @@ class Document(HTMLParser):
         super().__init__()
         self.path = path
         self.ids = set()
+        self.id_order = []
         self.lang = ''
         self.canon = []
         self.catalogs = []
@@ -49,6 +50,7 @@ class Document(HTMLParser):
         if 'id' in a:
             check(a['id'] not in self.ids, self.path, f"duplicate id {a['id']}")
             self.ids.add(a['id'])
+            self.id_order.append(a['id'])
         if tag == 'html':
             self.lang = a.get('lang')
         if tag == 'link':
@@ -217,6 +219,12 @@ def main():
                 continue
             check(address in doc.anchors,doc.path,'missing entry link to '+key)
             check(fact['download'] in entry.anchors,entry.path,'no trial link in page language')
+            if key == 'freeSpeakingTimeCalculator':
+                # The mobile grid places the estimate above the editor. If the editor
+                # streams first, the estimate pushes it down by an entire card.
+                check([i for i in entry.id_order if i in ('summary', 'copy', 'controls')]
+                      == ['summary', 'copy', 'controls'], entry.path,
+                      'stream the mobile estimate before the editor and settings')
             if key == 'customVocabularyGuide':
                 check(any(n['@type']=='WebApplication' and n.get('isAccessibleForFree') is True
                           and n.get('url')==address for n in entry.nodes),entry.path,'missing free preview')

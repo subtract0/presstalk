@@ -216,6 +216,13 @@ footer nav {display:flex;flex-wrap:wrap;gap:9px 16px}
  <div class="hero"><h1>Wie lange dauert dein Text?</h1><p>Setze die Länge deines Clips fest und füge dein Skript ein. Mit einer Leseprobe misst du dein eigenes Tempo.</p></div>
  <noscript>Für den interaktiven Rechner aktiviere JavaScript. Unten findest du Rechenbeispiele.</noscript>
  <div class="layout" inert>
+  <section class="panel estimate" id="summary" aria-label="Zeitvorschau" aria-live="polite">
+   <div class="summaryTop"><div class="mini">Gesamtdauer</div><span id="state">Passt</span></div>
+   <div class="time"><span id="duration">0:45</span> <small id="durationUnit">Min. / Sek.</small></div>
+   <p id="action"><b>Genau im Rahmen.</b> Kein Platz für ein weiteres Wort.</p>
+   <div class="track" aria-hidden="true"><span id="fit" style="width: 93.3333%;" class="spoken"></span><span id="free" style="width: 6.66667%;" class="other"></span><span id="excess" style="width: 0%;" class="miss"></span><div id="goal" style="left: 100%;"></div></div>
+   <div class="summaryBottom"><span id="targetWords">Platz für 84 Wörter</span><span id="usage">Ziel 0:45 · 3 s ohne Text</span></div>
+  </section>
   <article class="panel script">
    <div class="row"><h2><label for="copy">Dein Skript</label></h2><div class="controls"><button id="sample" class="flat">Kurzfassung</button><button id="clear" class="flat">Leeren</button><button id="save" class="flat" title="Skript als Textdatei speichern"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Text</button></div></div>
    <p class="tiny" id="shortInfo" hidden style="margin-top:11px">Für diese Kurzfassung habe ich den Text von Hand halbiert. Die zwölf Folien fallen weg. Die sechs Wochen und die fünf Minuten bleiben.</p>
@@ -231,13 +238,6 @@ Seitdem beginnt jedes Projekt mit einer kurzen Vorführung. Wir zeigen die erste
    </div>
    <div class="row" id="restoreRow" hidden style="margin-top:12px"><p class="tiny">Vorheriger Text verfügbar</p><button class="flat" id="restore">Wiederherstellen</button></div>
   </article>
-  <section class="panel estimate" id="summary" aria-label="Zeitvorschau" aria-live="polite">
-   <div class="summaryTop"><div class="mini">Gesamtdauer</div><span id="state">Passt</span></div>
-   <div class="time"><span id="duration">0:45</span> <small id="durationUnit">Min. / Sek.</small></div>
-   <p id="action"><b>Genau im Rahmen.</b> Kein Platz für ein weiteres Wort.</p>
-   <div class="track" aria-hidden="true"><span id="fit" style="width: 93.3333%;" class="spoken"></span><span id="free" style="width: 6.66667%;" class="other"></span><span id="excess" style="width: 0%;" class="miss"></span><div id="goal" style="left: 100%;"></div></div>
-   <div class="summaryBottom"><span id="targetWords">Platz für 84 Wörter</span><span id="usage">Ziel 0:45 · 3 s ohne Text</span></div>
-  </section>
   <section class="panel settings" id="controls">
    <div class="row"><h2>Zeit und Tempo</h2><button class="flat" id="reset">Zurücksetzen</button></div>
    <div class="row"><label for="target">Zeitfenster insgesamt</label><span class="fieldunit"><input class="numbox" id="target" type="number" inputmode="numeric" min="1" max="86400" value="45" step="1" aria-describedby="errors">Sek.</span></div>

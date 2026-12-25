@@ -216,6 +216,13 @@ footer nav {display:flex;flex-wrap:wrap;gap:9px 16px}
  <div class="hero"><h1>How long is your script?</h1><p>Set the length of your clip and paste your script. Read it aloud with the stopwatch to get a more accurate estimate.</p></div>
  <noscript>Enable JavaScript for the calculator or use the worked examples below.</noscript>
  <div class="layout" inert>
+  <section class="panel estimate" id="summary" aria-label="Timing estimate" aria-live="polite">
+   <div class="summaryTop"><div class="mini">Total time</div><span id="state">Fits</span></div>
+   <div class="time"><span id="duration">0:45</span> <small id="durationUnit">min / sec</small></div>
+   <p id="action"><b>Right on time.</b> There is no room for another word.</p>
+   <div class="track" aria-hidden="true"><span id="fit" style="width: 93.3333%;" class="spoken"></span><span id="free" style="width: 6.66667%;" class="other"></span><span id="excess" style="width: 0%;" class="miss"></span><div id="goal" style="left: 100%;"></div></div>
+   <div class="summaryBottom"><span id="targetWords">Room for 84 words</span><span id="usage">Target 0:45 · 3 sec without speech</span></div>
+  </section>
   <article class="panel script">
    <div class="row"><h2><label for="copy">Your script</label></h2><div class="controls"><button id="sample" disabled class="flat">Example</button><button id="clear" class="flat">Clear</button><button id="save" class="flat" title="Download your script as a text file"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save</button></div></div>
    <textarea id="copy" placeholder="Paste your script or try the example…" spellcheck="false" autocorrect="off" autocomplete="off">The day before my talk, a friend asked what I wanted people to remember on the train home. I showed her twelve slides. She waited. It took me a minute to find the point. In the end, I kept one picture, a customer story, and a question. Who needs to hear this from you? On the train home, someone sent me a photo of a notebook. Under that question, she had written the name of the first person she would call in the morning.</textarea>
@@ -226,13 +233,6 @@ footer nav {display:flex;flex-wrap:wrap;gap:9px 16px}
    </div>
    <div class="row" id="restoreRow" hidden style="margin-top:12px"><p class="tiny">Previous draft available</p><button class="flat" id="restore">Restore</button></div>
   </article>
-  <section class="panel estimate" id="summary" aria-label="Timing estimate" aria-live="polite">
-   <div class="summaryTop"><div class="mini">Total time</div><span id="state">Fits</span></div>
-   <div class="time"><span id="duration">0:45</span> <small id="durationUnit">min / sec</small></div>
-   <p id="action"><b>Right on time.</b> There is no room for another word.</p>
-   <div class="track" aria-hidden="true"><span id="fit" style="width: 93.3333%;" class="spoken"></span><span id="free" style="width: 6.66667%;" class="other"></span><span id="excess" style="width: 0%;" class="miss"></span><div id="goal" style="left: 100%;"></div></div>
-   <div class="summaryBottom"><span id="targetWords">Room for 84 words</span><span id="usage">Target 0:45 · 3 sec without speech</span></div>
-  </section>
   <section class="panel settings" id="controls">
    <div class="row"><h2>Timing and pace</h2><button class="flat" id="reset">Reset</button></div>
    <div class="row"><label for="target">Total clip length</label><span class="fieldunit"><input class="numbox" id="target" type="number" inputmode="numeric" min="1" max="86400" value="45" step="1" aria-describedby="errors">sec</span></div>

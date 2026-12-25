@@ -188,10 +188,11 @@
       "identifier": "urn:air:presstalk.app:test-de",
       "displayName": "Diktierfunktion mit einem eigenen Satz testen",
       "type": "application/json",
-      "description": "Vergleicht eine Vorlage mit dem eingefügten Diktat und markiert ausgelassene, zusätzliche oder geänderte Wörter. Die Seite nimmt kein Audio auf.",
+      "description": "Vergleicht ein oder zwei Diktate mit derselben Vorlage und markiert ausgelassene, zusätzliche oder geänderte Wörter. Die Seite nimmt kein Audio auf.",
       "representativeQueries": [
         "Wie teste ich die Diktierfunktion am Mac?",
         "Welche Wörter hat mein Diktat ausgelassen?",
+        "Wie vergleiche ich Apple-Diktat und PressTalk am Mac?",
         "Wie wurde die deutsche Spracherkennung von PressTalk geprüft?"
       ],
       "data": {
@@ -201,6 +202,8 @@
         "testMethod": "https://presstalk.app/de/diktat-test/#measurements",
         "correctNames": "https://presstalk.app/de/diktat-eigennamen/#preview",
         "mode": "local-text-comparison",
+        "maxTakesPerComparison": 2,
+        "firstTakeRetained": "edit count only, in page memory",
         "maxWordsPerText": 120,
         "recordsAudio": false,
         "example": {
@@ -214,10 +217,11 @@
       "identifier": "urn:air:presstalk.app:test-en",
       "displayName": "Compare a dictated sentence",
       "type": "application/json",
-      "description": "Check which words were omitted, added or changed. The comparison runs in the browser and does not record audio. Includes the PressTalk test method.",
+      "description": "Check one or two dictations against the same reference. The page highlights missing, added or changed words in the browser and does not record audio.",
       "representativeQueries": [
         "How do I test the accuracy of dictation on my Mac?",
         "Which words changed between my script and the transcript?",
+        "How can I compare Apple Dictation and PressTalk on my Mac?",
         "How was PressTalk tested?"
       ],
       "data": {
@@ -227,6 +231,8 @@
         "testMethod": "https://presstalk.app/evidence.html#measurements",
         "correctNames": "https://presstalk.app/dictation-custom-words/#preview",
         "mode": "local-text-comparison",
+        "maxTakesPerComparison": 2,
+        "firstTakeRetained": "edit count only, in page memory",
         "maxWordsPerText": 120,
         "recordsAudio": false,
         "example": {

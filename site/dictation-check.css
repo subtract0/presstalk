@@ -38,6 +38,20 @@
 .check-tag { font-size: 14px; color: #75351f; }
 .check-next { display: flex; flex-wrap: wrap; gap: 7px 21px; margin-top: 12px; font-size: 14px; font-weight: 560; }
 .check-next a { padding-block: 4px; }
+#dictation-check { scroll-margin-block: 10px; }
+#check-session, #check-pair { background: #edf2eb; border-radius: 14px; padding: 14px 16px; margin: 8px 0 15px; }
+#check-session { padding-bottom: 5px; }
+#check-install a { display: inline-block; padding: 10px 0 4px; font-size: 15px; font-weight: 600; }
+#check-session p, #check-pair p, #check-prepare p { font-size: 14px; line-height: 1.45; color: #485246; }
+#check-session #check-previous, #check-pair #check-change { font-size: 16px; color: var(--green); font-weight: 650; margin-bottom: 4px; }
+#check-pair dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
+#check-pair dl div { background: white; border-radius: 10px; padding: 9px 10px; }
+#check-pair dt { font-size: 14px; line-height: 1.35; color: #424a40; }
+#check-pair dd { margin: 5px 0 0; font: 650 30px/1.1 var(--display); color: var(--ink); }
+#check-prepare { margin-top: 15px; padding-top: 11px; border-top: 1px solid var(--line); }
+#check-prepare #check-again { background: var(--green); color: white; padding: 11px 17px; border-radius: 13px; font-weight: 600; text-decoration: none; }
+#check-prepare #check-again:hover { background: #153325; }
+#check-prepare p { margin-top: 8px; }
 #check-error { color: #96391e; font-size: 15px; margin-top: 13px; }
 .check-guide { margin: clamp(44px, 7vw, 98px) 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(30px, 4vw, 58px) 0; }
 .check-guide h2, .check-page .try-band h2 { font-size: clamp(24px, 2.25vw, 31px); line-height: 1.16; letter-spacing: -.033em; }

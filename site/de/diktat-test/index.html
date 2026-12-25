@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f4">
   <title>Diktierfunktion testen am Mac | Textvergleich mit PressTalk</title>
-  <meta name="description" content="Diktiere einen Beispielsatz und prüfe, welche Wörter fehlen oder anders ankommen. Der kostenlose Vergleich läuft lokal im Browser. Mit Tests zur deutschen Spracherkennung.">
+  <meta name="description" content="Teste Apple-Diktat und PressTalk am Mac mit demselben Satz. Vergleiche zwei Versuche und sieh, welche Wörter fehlen oder geändert wurden. Kostenlos im Browser.">
   <link rel="canonical" href="https://presstalk.app/de/diktat-test/">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="alternate" hreflang="en" href="https://presstalk.app/evidence.html">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="PressTalk">
   <meta property="og:title" content="Diktierfunktion testen am Mac | Textvergleich mit PressTalk">
-  <meta property="og:description" content="Diktiere einen Beispielsatz und prüfe, welche Wörter fehlen oder anders ankommen. Der kostenlose Vergleich läuft lokal im Browser. Mit Tests zur deutschen Spracherkennung.">
+  <meta property="og:description" content="Teste Apple-Diktat und PressTalk am Mac mit demselben Satz. Vergleiche zwei Versuche und sieh, welche Wörter fehlen oder geändert wurden. Kostenlos im Browser.">
   <meta property="og:url" content="https://presstalk.app/de/diktat-test/">
   <meta property="og:image" content="https://presstalk.app/cards/check-de.png">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261028-1" sizes="any">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/dictation-check.css">
+  <link rel="stylesheet" href="/dictation-check.css?v=3">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +36,7 @@
       "@id": "https://presstalk.app/de/diktat-test/#page",
       "url": "https://presstalk.app/de/diktat-test/",
       "name": "Diktierfunktion testen am Mac | Textvergleich mit PressTalk",
-      "description": "Diktiere einen Beispielsatz und prüfe, welche Wörter fehlen oder anders ankommen. Der kostenlose Vergleich läuft lokal im Browser. Mit Tests zur deutschen Spracherkennung.",
+      "description": "Teste Apple-Diktat und PressTalk am Mac mit demselben Satz. Vergleiche zwei Versuche und sieh, welche Wörter fehlen oder geändert wurden. Kostenlos im Browser.",
       "inLanguage": "de",
       "isPartOf": {
         "@id": "https://presstalk.app/#site"
@@ -83,7 +83,7 @@
   </script>
   <script src="/campaign.js" defer></script>
   <script src="/entry.js" defer></script>
-  <script src="/dictation-check.js?v=2" defer></script>
+  <script src="/dictation-check.js?v=3" defer></script>
   <noscript><style>[inert] { display: none !important; }</style></noscript>
 </head>
 <body>
@@ -101,7 +101,7 @@
     <div class="check-intro">
       <p class="eyebrow">Diktierfunktion am Mac</p>
       <h1>Diktat prüfen.<br><span>Wort für Wort.</span></h1>
-      <p class="check-lead">Klicke ins Feld „Dein Diktat“ und lies die Vorlage mit deiner Diktier-App vor. Du kannst auch ein fertiges Diktat einfügen.</p>
+      <p class="check-lead">Diktiere die Vorlage im Feld „Dein Diktat“ oder füge deinen Text ein. Danach kannst du denselben Satz ein zweites Mal testen.</p>
       <p class="how">Halte mit <a href="/de/download.html">PressTalk</a> die Fn-Taste oder dein gewähltes Kürzel beim Sprechen gedrückt. Lass los, sobald du fertig bist. <a href="/de/diktieren-am-mac/">Mit Apple oder PressTalk einrichten</a>.</p>
       <a class="check-jump" href="#measurements">So haben wir PressTalk getestet <span aria-hidden="true">↓</span></a>
     </div>
@@ -120,6 +120,12 @@
         <label class="sr-only" for="check-original">Deine Vorlage</label>
         <textarea id="check-original" rows="2" placeholder="Schreibe zuerst deinen Beispielsatz." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="check-info check-error"></textarea>
       </div>
+      <div id="check-session" hidden>
+        <p id="check-previous"></p>
+        <p id="check-instruction">Diktiere dieselbe Vorlage ein zweites Mal. Änderst du die Vorlage, beginnt ein neuer Vergleich.</p>
+        <p id="check-install"><a href="/de/download.html" target="_blank" rel="noopener noreferrer">PressTalk testen (neuer Tab)</a></p>
+        <button id="check-forget" type="button">Vergleich beenden</button>
+      </div>
       <div class="check-line">
         <label for="check-heard">Dein Diktat</label>
         <button id="check-clear" type="button" disabled>Texte löschen</button>
@@ -132,9 +138,18 @@
       </div>
       <div id="check-output" hidden>
         <h2 tabindex="-1" id="check-summary"></h2>
+        <div id="check-pair" hidden>
+          <dl><div><dt>Erstes Diktat</dt><dd id="check-first"></dd></div><div><dt>Zweites Diktat</dt><dd id="check-second"></dd></div></dl>
+          <p id="check-change"></p>
+          <p>Die Zahlen zeigen Abweichungen von derselben Vorlage. Ein Satz reicht nur für einen ersten Eindruck.</p>
+        </div>
         <p id="check-diff" dir="auto"></p>
         <p id="check-hint"></p>
-        <p class="check-next"><a href="/de/diktat-eigennamen/">Eigennamen korrigieren</a><a href="/de/download.html">Mit PressTalk testen <span aria-hidden="true">↗</span></a></p>
+        <div id="check-prepare" hidden>
+          <button type="button" id="check-again" aria-describedby="check-discard">Zweiten Versuch starten</button>
+          <p id="check-discard">Das Feld wird geleert. Von deinem ersten Diktat bleibt nur die Zahl der Abweichungen in diesem Tab.</p>
+        </div>
+        <p class="check-next"><a href="/de/diktat-eigennamen/">Eigennamen korrigieren</a><a href="/de/download.html" target="_blank" rel="noopener noreferrer">PressTalk testen (neuer Tab) <span aria-hidden="true">↗</span></a></p>
       </div>
       <p id="check-info">Bis zu 120 Wörter pro Text. Diese Seite vergleicht lokal, sendet deine Eingaben nicht ab und fordert kein Mikrofon an. Nutze einen unverfänglichen Satz. Für die Aufnahme gelten die Einstellungen deiner Diktier-App.</p>
     </section>
@@ -145,8 +160,8 @@
       <p>Der Vergleich zählt, wie viele Wörter du ersetzen, ergänzen oder löschen müsstest. Er ignoriert Großschreibung und Satzzeichen. „Vier“ und „4“ zählen als verschiedene Wörter. Bindestriche trennen Wörter.</p>
       <p>Schon ein fehlendes „nicht“ kann die Aussage umkehren. Prüfe deshalb den Sinn und lies besonders Namen, Termine und Beträge vor dem Versenden noch einmal.</p>
     </section>
-    <section><h2>Wie teste ich eine Diktier-App?</h2>
-      <p>Nimm einen Satz, den du oft schreibst. Sprich in normalem Tempo und vergleiche den Text, bevor du ihn korrigierst. Wiederhole das in deiner üblichen App. Passt der Text direkt ins richtige Feld?</p>
+    <section><h2>Wie vergleiche ich Apple-Diktat und PressTalk?</h2>
+      <p>Diktiere einen Satz aus deinem Alltag mit der ersten App und wähle „Wörter vergleichen“. Klicke dann auf „Zweiten Versuch starten“. Lies mit der anderen App dieselbe Vorlage im gleichen Tempo vor. Lass beide Diktate für die Messung unkorrigiert.</p>
       <p>Fehlt ein Name regelmäßig, kannst du <a href="/de/diktat-eigennamen/">eine eigene Schreibweise testen</a>. Bleibt das Feld leer, <a href="/de/diktieren-am-mac/">prüfe Kürzel, Mikrofon und Einfügen</a>.</p>
     </section>
   </div>

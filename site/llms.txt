@@ -13,7 +13,7 @@ Minimum requirements do not guarantee insertion in every field. The published te
 - [Setup and download](https://presstalk.app/download.html)
 - [Current licence offer](https://presstalk.app/buy.html)
 - [Mac dictation and offline test](https://presstalk.app/mac-dictation/)
-- [Compare a dictated sentence, tests and methods](https://presstalk.app/evidence.html)
+- [Compare two dictations of the same sentence, tests and methods](https://presstalk.app/evidence.html)
 - [Privacy](https://github.com/subtract0/presstalk/blob/main/docs/PRIVACY.md)
 - [Homebrew cask and checksum](https://github.com/subtract0/homebrew-presstalk/blob/main/Casks/presstalk.rb)
 - [Support](https://github.com/subtract0/presstalk/blob/main/docs/SUPPORT.md)
@@ -27,7 +27,7 @@ Minimum requirements do not guarantee insertion in every field. The published te
 - [Schreibweisen für Eigennamen und Kürzel](https://presstalk.app/de/diktat-eigennamen/)
 
 ## Free browser tools
-- [Diktierfunktion testen und Messwerte einordnen](https://presstalk.app/de/diktat-test/)
+- [Zwei Diktate mit derselben Vorlage vergleichen und Messwerte einordnen](https://presstalk.app/de/diktat-test/)
 - [Speaking time calculator](https://presstalk.app/speaking-time/)
 - [Redezeit berechnen und Sprechtempo messen](https://presstalk.app/de/sprechtempo/)
 - [Tippen oder diktieren](https://tools.presstalk.app/de/tippen-oder-diktieren/)

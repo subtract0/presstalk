@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f4">
   <title>Test Mac dictation and compare words | PressTalk</title>
-  <meta name="description" content="Dictate a sentence and spot missing or changed words in your browser. Try Apple Dictation or PressTalk and see how we tested German speech recognition on Mac.">
+  <meta name="description" content="Try Apple Dictation and PressTalk with the same sentence on your Mac. Compare two takes and see which words changed or went missing. Free in your browser.">
   <link rel="canonical" href="https://presstalk.app/evidence.html">
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
   <link rel="alternate" hreflang="en" href="https://presstalk.app/evidence.html">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="PressTalk">
   <meta property="og:title" content="Test Mac dictation and compare words | PressTalk">
-  <meta property="og:description" content="Dictate a sentence and spot missing or changed words in your browser. Try Apple Dictation or PressTalk and see how we tested German speech recognition on Mac.">
+  <meta property="og:description" content="Try Apple Dictation and PressTalk with the same sentence on your Mac. Compare two takes and see which words changed or went missing. Free in your browser.">
   <meta property="og:url" content="https://presstalk.app/evidence.html">
   <meta property="og:image" content="https://presstalk.app/cards/check-en.png">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261028-1" sizes="any">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/dictation-check.css">
+  <link rel="stylesheet" href="/dictation-check.css?v=3">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +36,7 @@
       "@id": "https://presstalk.app/evidence.html#page",
       "url": "https://presstalk.app/evidence.html",
       "name": "Test Mac dictation and compare words | PressTalk",
-      "description": "Dictate a sentence and spot missing or changed words in your browser. Try Apple Dictation or PressTalk and see how we tested German speech recognition on Mac.",
+      "description": "Try Apple Dictation and PressTalk with the same sentence on your Mac. Compare two takes and see which words changed or went missing. Free in your browser.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://presstalk.app/#site"
@@ -83,7 +83,7 @@
   </script>
   <script src="/campaign.js" defer></script>
   <script src="/entry.js" defer></script>
-  <script src="/dictation-check.js?v=2" defer></script>
+  <script src="/dictation-check.js?v=3" defer></script>
   <noscript><style>[inert] { display: none !important; }</style></noscript>
 </head>
 <body>
@@ -101,7 +101,7 @@
     <div class="check-intro">
       <p class="eyebrow">Mac dictation test</p>
       <h1>Test dictation.<br><span>Word by word.</span></h1>
-      <p class="check-lead">Click in “Your dictation” and read the sentence using your dictation app. You can also paste a finished transcript.</p>
+      <p class="check-lead">Dictate the reference in “Your dictation” or paste a transcript. Then try the same sentence a second time.</p>
       <p class="how">With <a href="/download.html">PressTalk</a>, hold Fn or your chosen shortcut while speaking. Release it when you finish. <a href="/mac-dictation/">Set up Apple Dictation or PressTalk</a>.</p>
       <a class="check-jump" href="#measurements">How we tested PressTalk <span aria-hidden="true">↓</span></a>
     </div>
@@ -120,6 +120,12 @@
         <label class="sr-only" for="check-original">Your reference text</label>
         <textarea id="check-original" rows="2" placeholder="Write your reference sentence first." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="check-info check-error"></textarea>
       </div>
+      <div id="check-session" hidden>
+        <p id="check-previous"></p>
+        <p id="check-instruction">Dictate the same reference again. Editing the reference starts a new comparison.</p>
+        <p id="check-install"><a href="/download.html" target="_blank" rel="noopener noreferrer">Try PressTalk (new tab)</a></p>
+        <button id="check-forget" type="button">End comparison</button>
+      </div>
       <div class="check-line">
         <label for="check-heard">Your dictation</label>
         <button id="check-clear" type="button" disabled>Clear texts</button>
@@ -132,9 +138,18 @@
       </div>
       <div id="check-output" hidden>
         <h2 tabindex="-1" id="check-summary"></h2>
+        <div id="check-pair" hidden>
+          <dl><div><dt>First take</dt><dd id="check-first"></dd></div><div><dt>Second take</dt><dd id="check-second"></dd></div></dl>
+          <p id="check-change"></p>
+          <p>Counts show differences from the same reference. A single sentence gives a first impression.</p>
+        </div>
         <p id="check-diff" dir="auto"></p>
         <p id="check-hint"></p>
-        <p class="check-next"><a href="/dictation-custom-words/">Fix recurring names</a><a href="/download.html">Try with PressTalk <span aria-hidden="true">↗</span></a></p>
+        <div id="check-prepare" hidden>
+          <button type="button" id="check-again" aria-describedby="check-discard">Start a second take</button>
+          <p id="check-discard">This clears the dictation field. The page keeps only the first difference count in this tab.</p>
+        </div>
+        <p class="check-next"><a href="/dictation-custom-words/">Fix recurring names</a><a href="/download.html" target="_blank" rel="noopener noreferrer">Try PressTalk (new tab) <span aria-hidden="true">↗</span></a></p>
       </div>
       <p id="check-info">Up to 120 words per text. This page compares text locally without sending your input or requesting microphone access. Use a non-sensitive sentence. Your dictation app controls the recording.</p>
     </section>
@@ -145,8 +160,8 @@
       <p>The check counts the fewest word substitutions, insertions and deletions needed to match the reference. It ignores case and punctuation. “Four” and “4” count as different words. A hyphen separates words.</p>
       <p>Dropping “not” can reverse a request. Reread the message before you send it, especially names, dates and amounts.</p>
     </section>
-    <section><h2>How do I test a dictation app?</h2>
-      <p>Use a sentence you write often. Speak at your usual pace, then compare the text before correcting it. Repeat in your everyday app. Did the sentence land in the right field?</p>
+    <section><h2>How do I compare Apple Dictation and PressTalk?</h2>
+      <p>Dictate an everyday sentence with one app and choose “Compare words”. Select “Start a second take”. Read the same sentence at the same pace with the other app. Leave both transcripts unedited for the comparison.</p>
       <p>For a recurring name, <a href="/dictation-custom-words/">try a custom spelling</a>. If the field stays empty, <a href="/mac-dictation/">check the shortcut, microphone and insertion</a>.</p>
     </section>
   </div>

@@ -118,6 +118,9 @@ def check_catalog(pages, facts):
             targets.add(entry['url'])
             continue
         data = entry['data']
+        if data.get('mode') == 'local-text-comparison':
+            check(data.get('maxTakesPerComparison') == 2 and data.get('recordsAudio') is False,
+                  ident, 'misleading comparison capabilities')
         page = data['page']
         targets.add(page)
         for field in data.values():
@@ -233,7 +236,9 @@ def main():
             if key == 'dictationTest':
                 check(any(n['@type']=='WebApplication' and n.get('isAccessibleForFree') is True
                           and n.get('url')==address for n in entry.nodes),entry.path,'missing free text comparison')
-                check({'dictation-check','check-heard','check-original','check-run','check-diff','measurements'} <= entry.ids,
+                check({'dictation-check','check-heard','check-original','check-run','check-diff','measurements',
+                       'check-session','check-again','check-first','check-second','check-change','check-forget',
+                       'check-install','check-prepare','check-pair','check-previous','check-instruction'} <= entry.ids,
                       entry.path,'missing comparison or measurement section')
                 check(address in pages[urlsplit(fact['download']).path].anchors,
                       entry.path,'missing route after installation')

@@ -18,6 +18,15 @@
   const demo = byId('check-demo');
   const compare = byId('check-run');
   const clear = byId('check-clear');
+  const again = byId('check-again');
+  const prepare = byId('check-prepare');
+  const session = byId('check-session');
+  const summary = byId('check-pair');
+  const firstCount = byId('check-first');
+  const secondCount = byId('check-second');
+  const difference = byId('check-change');
+  let baseline = null;
+  let lastCount = null;
   let generated = false;
   const MAX = 120;
   const words = s => s.normalize('NFC').match(/[\p{L}\p{N}][\p{M}\p{L}\p{N}]*/gu) || [];
@@ -71,6 +80,7 @@
     return group;
   }
   function resetResult() {
+    lastCount = null;
     result.hidden = true;
     changes.replaceChildren();
     title.textContent = '';
@@ -79,11 +89,41 @@
     problem.hidden = true;
     heard.removeAttribute('aria-invalid');
     written.removeAttribute('aria-invalid');
-    demo.hidden = mode.value === 'own' || heard.value.length > 0;
-    clear.disabled = !heard.value && !written.value;
+    // Keep the single comparison usable with an older, cached HTML page.
+    if (again) {
+      prepare.hidden = true;
+      summary.hidden = true;
+      firstCount.textContent = secondCount.textContent = difference.textContent = '';
+      session.hidden = baseline === null;
+      byId('check-install').hidden = false;
+      heard.setAttribute('aria-describedby', baseline === null ? 'check-info check-error' :
+        'check-previous check-instruction check-error');
+      byId('check-previous').textContent = baseline === null ? '' :
+        (local('Erstes Diktat · ', 'First take · ') + countLabel(baseline));
+      compare.textContent = baseline === null ? local('Wörter vergleichen', 'Compare words') :
+        local('Versuche vergleichen', 'Compare takes');
+    }
+    demo.hidden = baseline !== null || mode.value === 'own' || heard.value.length > 0;
+    clear.disabled = baseline === null && !heard.value && !written.value;
     compare.disabled = !heard.value.trim() || (mode.value === 'own' && !written.value.trim());
   }
+  function countLabel(n) {
+    return n + (n === 1 ? local(' Abweichung', ' difference') : local(' Abweichungen', ' differences'));
+  }
+  function showPair(edits) {
+    const gap = Math.abs(baseline - edits);
+    firstCount.textContent = String(baseline);
+    secondCount.textContent = String(edits);
+    difference.textContent = gap === 0 ?
+      local('Beide Diktate haben gleich viele Abweichungen.', 'Both takes have the same number of differences.') :
+      (de ? 'Beim zweiten Diktat ' + countLabel(gap) + (edits < baseline ? ' weniger.' : ' mehr.') :
+        'The second take has ' + gap + (edits < baseline ? ' fewer' : ' more') +
+        (gap === 1 ? ' difference.' : ' differences.'));
+    summary.hidden = false;
+    byId('check-install').hidden = true;
+  }
   function selectExample() {
+    baseline = null;
     const own = mode.value === 'own';
     byId('check-personal').hidden = !own;
     prompt.hidden = own;
@@ -117,7 +157,13 @@
     const heading = edits === 0 ? local('Die Wörter stimmen überein.', 'The words match.') :
       edits === 1 ? local('Eine Abweichung', 'One difference') :
       edits + local(' Abweichungen', ' differences');
-    title.textContent = (example ? local('Beispiel · ', 'Example · ') : '') + heading;
+    title.textContent = (example ? local('Beispiel · ', 'Example · ') :
+      baseline !== null ? local('Zweites Diktat · ', 'Second take · ') : '') + heading;
+    if (baseline !== null) showPair(edits);
+    else if (!example && again) {
+      lastCount = edits;
+      prepare.hidden = false;
+    }
     for (let i = 0; i < parts.length; i++) {
       if (i) changes.append(' ');
       changes.append(markup(parts[i]));
@@ -130,6 +176,8 @@
       local('Prüfe noch Satzzeichen und Großschreibung. Probiere dann einen Satz aus deinem Alltag.',
             'Check punctuation and capitals. Then try a sentence you use at work.'));
     result.hidden = false;
+    if (baseline !== null) title.setAttribute('aria-describedby', 'check-change');
+    else title.removeAttribute('aria-describedby');
     title.focus({preventScroll: true});
     result.scrollIntoView({block:'nearest',behavior:'instant'});
   }
@@ -142,15 +190,34 @@
     generated = false;
     resetResult();
   });
-  written.addEventListener('input', resetResult);
+  written.addEventListener('input', () => {
+    baseline = null;
+    resetResult();
+  });
+  again?.addEventListener('click', () => {
+    if (lastCount === null || generated || baseline !== null) return;
+    // Keep only the edit count, including zero. The same visible reference
+    // is used for both attempts. Any change to it ends the comparison.
+    baseline = lastCount;
+    heard.value = '';
+    resetResult();
+    heard.focus({preventScroll: true});
+    panel.scrollIntoView({block:'start',behavior:'instant'});
+  });
+  byId('check-forget')?.addEventListener('click', () => {
+    baseline = null;
+    resetResult();
+    heard.focus();
+  });
   compare.addEventListener('click', () => run(generated));
   demo.addEventListener('click', () => {
-    if (heard.value || mode.value === 'own') return;
+    if (baseline !== null || heard.value || mode.value === 'own') return;
     heard.value = mode.selectedOptions[0].dataset.sample;
     generated = true;
     run(true);
   });
   function erase() {
+    baseline = null;
     generated = false;
     written.value = '';
     heard.value = '';

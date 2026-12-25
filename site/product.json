@@ -51,7 +51,8 @@
       },
       "dictationGuide": "https://presstalk.app/mac-dictation/",
       "freeSpeakingTimeCalculator": "https://presstalk.app/speaking-time/",
-      "customVocabularyGuide": "https://presstalk.app/dictation-custom-words/"
+      "customVocabularyGuide": "https://presstalk.app/dictation-custom-words/",
+      "dictationTest": "https://presstalk.app/evidence.html"
     },
     "de": {
       "home": "https://presstalk.app/de/",
@@ -63,7 +64,8 @@
       },
       "dictationGuide": "https://presstalk.app/de/diktieren-am-mac/",
       "freeSpeakingTimeCalculator": "https://presstalk.app/de/sprechtempo/",
-      "customVocabularyGuide": "https://presstalk.app/de/diktat-eigennamen/"
+      "customVocabularyGuide": "https://presstalk.app/de/diktat-eigennamen/",
+      "dictationTest": "https://presstalk.app/de/diktat-test/"
     }
   },
   "evidence": "https://presstalk.app/evidence.html",

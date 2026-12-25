@@ -112,7 +112,7 @@ def main():
             check(local(target.path).is_file(), name, f'broken link {link}')
             if target.path in pages and target.fragment:
                 check(target.fragment in pages[target.path].ids, name, f'broken fragment {link}')
-        if name in EXCLUDE or name == '/evidence.html':
+        if name in EXCLUDE:
             continue
         alt = doc.alternates
         check(set(alt) == {'de', 'en', 'x-default'}, name, 'incomplete hreflang')
@@ -145,7 +145,7 @@ def main():
             if isinstance(link, str):
                 check(link in sitemap,'product.json','unexpected page '+link)
         # A search entry needs a visible route into the site in each language.
-        for key in ('dictationGuide','freeSpeakingTimeCalculator','customVocabularyGuide'):
+        for key in ('dictationGuide','freeSpeakingTimeCalculator','customVocabularyGuide','dictationTest'):
             address = fact.get(key,'')
             entry = pages.get(urlsplit(address).path)
             check(entry and entry.lang == lang, 'product.json', 'missing localised '+key+' for '+lang)
@@ -158,6 +158,13 @@ def main():
                           and n.get('url')==address for n in entry.nodes),entry.path,'missing free preview')
                 check({'preview','heard','preferred','sentence','result','mac','presstalk'} <= entry.ids,
                       entry.path,'missing spelling preview or setup steps')
+            if key == 'dictationTest':
+                check(any(n['@type']=='WebApplication' and n.get('isAccessibleForFree') is True
+                          and n.get('url')==address for n in entry.nodes),entry.path,'missing free text comparison')
+                check({'dictation-check','check-heard','check-original','check-run','check-diff','measurements'} <= entry.ids,
+                      entry.path,'missing comparison or measurement section')
+                check(address in pages[urlsplit(fact['download']).path].anchors,
+                      entry.path,'missing route after installation')
     for link in re.findall(r'\]\((https://presstalk.app/[^)]+)\)',(SITE/'llms.txt').read_text()):
         check(local(link).is_file(),'llms.txt','missing resource '+link)
     for error in errors:

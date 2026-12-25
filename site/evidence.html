@@ -1,13 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f7f4"><title>PressTalk dictation tests, methods and limitations</title>
-  <meta name="description" content="See the German speech recognition test, timing measurements and limitations. Reproduce the tests from the public PressTalk repository.">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>Test Mac dictation and compare words | PressTalk</title>
+  <meta name="description" content="Dictate a sentence and spot missing or changed words in your browser. Try Apple Dictation or PressTalk and see how we tested German speech recognition on Mac.">
   <link rel="canonical" href="https://presstalk.app/evidence.html">
+  <link rel="alternate" hreflang="en" href="https://presstalk.app/evidence.html">
+  <link rel="alternate" hreflang="de" href="https://presstalk.app/de/diktat-test/">
+  <link rel="alternate" hreflang="x-default" href="https://presstalk.app/evidence.html">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://presstalk.app/evidence.html">
-  <meta property="og:site_name" content="PressTalk">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="PressTalk dictation tests, methods and limitations">
-  <meta property="og:description" content="See the German speech recognition test, timing measurements and limitations. Reproduce the tests from the public PressTalk repository.">
+  <meta property="og:site_name" content="PressTalk">
+  <meta property="og:title" content="Test Mac dictation and compare words | PressTalk">
+  <meta property="og:description" content="Dictate a sentence and spot missing or changed words in your browser. Try Apple Dictation or PressTalk and see how we tested German speech recognition on Mac.">
+  <meta property="og:url" content="https://presstalk.app/evidence.html">
+  <meta property="og:image" content="https://presstalk.app/cards/check-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico?v=20261028-1" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/png" href="/favicon.png?v=20261028-1" sizes="64x64">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261028-1" sizes="any">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dictation-check.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -16,29 +34,156 @@
       "@type": "WebPage",
       "@id": "https://presstalk.app/evidence.html#page",
       "url": "https://presstalk.app/evidence.html",
-      "name": "PressTalk dictation tests, methods and limitations",
-      "description": "See the German speech recognition test, timing measurements and limitations. Reproduce the tests from the public PressTalk repository.",
+      "name": "Test Mac dictation and compare words | PressTalk",
+      "description": "Dictate a sentence and spot missing or changed words in your browser. Try Apple Dictation or PressTalk and see how we tested German speech recognition on Mac.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://presstalk.app/#site"
+      },
+      "mainEntity": {
+        "@id": "https://presstalk.app/evidence.html#compare"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "PressTalk",
+            "item": "https://presstalk.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compare dictation with a reference",
+            "item": "https://presstalk.app/evidence.html"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://presstalk.app/evidence.html#compare",
+      "name": "Compare dictation with a reference",
+      "url": "https://presstalk.app/evidence.html",
+      "inLanguage": "en",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       }
     }
   ]
 }
   </script>
-  <link rel="icon" href="/favicon.ico?v=20261028-1" sizes="16x16 32x32 48x48 64x64">
-  <link rel="icon" type="image/png" href="/favicon.png?v=20261028-1" sizes="64x64">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261028-1" sizes="any">
-<link rel="stylesheet" href="/fonts/fonts.css">
-  <link rel="stylesheet" href="/styles.css"><script src="campaign.js" defer></script>
+  <script src="/campaign.js" defer></script>
+  <script src="/entry.js" defer></script>
+  <script src="/dictation-check.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap"><a class="brand" href="/"><span class="brand-symbol" aria-hidden="true">fn</span>PressTalk</a><nav class="nav" aria-label="Main navigation"><a href="/">Back to PressTalk</a><a class="nav-buy" href="download.html">Try free</a></nav></header>
-<main class="document wrap" id="main"><p class="eyebrow">The evidence</p><h1>The tests.<br>And their limits.</h1><p class="intro">Your own sentences are the test that matters. These measurements explain what has been checked so far, and what they cannot tell you.</p>
-<section><h2>From releasing the key to a transcript</h2><p class="measurement">0.618 s <small>median</small></p><p><strong>0.629 s maximum across six fixture replays on an M4 Max.</strong> Measured with the shipping default configuration on September 5, 2026.</p><p>This measures key release to transcript using replayed audio. It does not establish live microphone latency or the time until text appears in another app. The replay harness suppresses insertion. Six replays on one Mac are not a guarantee about your Mac or your voice.</p><p class="detail">The homepage animation is an illustration, not a recording of this test and not a timing claim.</p></section>
-<section><h2>German recognition</h2><p class="measurement">12.71% <small>word error rate</small></p><p><strong>144 German clips, three synthetic voices, the default configuration.</strong> All attempts were counted. All 144 produced text; that does not mean they were error-free or delivered into another app.</p><p>The audio is synthesized speech, not a study of different people in different rooms. The test includes a vocabulary correction pass. Most terms in that vocabulary also appear in the reference sentences, which makes the absolute result optimistic on this set. Word error rate also does not tell you whether a mistake changed the meaning of a sentence.</p><p>The audio, written references, and scorer are published in <a href="https://github.com/subtract0/presstalk/tree/v0.1.25/eval/de">eval/de</a>. The <a href="https://github.com/subtract0/presstalk/blob/main/docs/MEASUREMENTS.md">full measurement report</a> includes the methods, configuration, and engine comparison.</p></section>
-<section><h2>Use by the person who built it</h2><p class="measurement">174 <small>dictations across 26 days</small></p><p>The developer’s own use on an M1 Max recorded zero observed real failures across those dictations. This is one person’s use, not a customer count, an independent review, or a claim of perfect word recognition.</p><p>It is a reason to test the app yourself. It does not establish how PressTalk performs for every speaker or workflow.</p></section>
-<section><h2>Check the claims yourself</h2><p><a href="https://github.com/subtract0/presstalk/blob/main/docs/MEASUREMENTS.md">Read the measurement record</a><br><a href="https://github.com/subtract0/presstalk/tree/v0.1.25/eval/de">Get the German test set and scorer</a><br><a href="https://github.com/subtract0/presstalk/blob/main/docs/PRIVACY.md">Read the full privacy explanation</a><br><a href="https://github.com/subtract0/presstalk">Inspect the historical source</a></p><div class="actions"><a class="button" href="download.html">Try your own sentences<span aria-hidden="true">↗</span></a></div></section>
-</main><footer class="site-footer wrap"><p>Press. Talk. Back to your day.</p><div class="footer-links"><a href="/impressum.html">Impressum</a><a href="/">PressTalk</a><a href="https://github.com/subtract0/presstalk/blob/main/docs/PRIVACY.md">Privacy</a><a href="https://github.com/subtract0/presstalk/blob/main/docs/SUPPORT.md">Support</a><a href="/de/" lang="de" hreflang="de">Deutsch</a></div></footer>
+<header class="wrap site-header">
+  <a class="brand" href="/"><span class="brand-symbol" aria-hidden="true">fn</span>PressTalk</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="nav-detail" href="#measurements">Measurements</a>
+    <a class="switch" href="/de/diktat-test/" lang="de" hreflang="de">DE</a>
+    <a class="nav-buy" href="/download.html">Try it free</a>
+  </nav>
+</header>
+<main id="main" class="wrap check-page">
+  <div class="check-grid">
+    <div class="check-intro">
+      <p class="eyebrow">Mac dictation test</p>
+      <h1>Test dictation.<br><span>Word by word.</span></h1>
+      <p class="check-lead">Click in “Your dictation” and read the sentence using your dictation app. You can also paste a finished transcript.</p>
+      <p class="how">With <a href="/download.html">PressTalk</a>, hold Fn or your chosen shortcut while speaking. Release it when you finish. <a href="/mac-dictation/">Set up Apple Dictation or PressTalk</a>.</p>
+      <a class="check-jump" href="#measurements">How we tested PressTalk <span aria-hidden="true">↓</span></a>
+    </div>
+    <section class="check-paper" id="dictation-check" hidden aria-label="Compare dictation with a reference">
+      <div class="check-line">
+        <label for="check-example">Reference</label>
+        <select id="check-example" autocomplete="off">
+              <option value="0" data-phrase="I will send you the draft this afternoon." data-sample="I will send you the draft this morning.">Reply</option>
+              <option value="1" data-phrase="Please do not move the meeting on Friday." data-sample="Please do move the meeting on Friday.">Meeting</option>
+              <option value="2" data-phrase="Please send the invitation to Hanna Green." data-sample="Please send the invitation to Hannah Green.">Name</option>
+          <option value="own">Your own text</option>
+        </select>
+      </div>
+      <p id="check-prompt"></p>
+      <div id="check-personal" hidden>
+        <label class="sr-only" for="check-original">Your reference text</label>
+        <textarea id="check-original" rows="2" placeholder="Write your reference sentence first." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="check-info check-error"></textarea>
+      </div>
+      <div class="check-line">
+        <label for="check-heard">Your dictation</label>
+        <button id="check-clear" type="button" disabled>Clear texts</button>
+      </div>
+      <textarea id="check-heard" rows="3" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Dictate here or paste text …" aria-describedby="check-info check-error"></textarea>
+      <p role="alert" id="check-error" hidden></p>
+      <div class="check-actions">
+        <button id="check-run" class="button" type="button" disabled>Compare words</button>
+        <button id="check-demo" type="button">Show an example error</button>
+      </div>
+      <div id="check-output" hidden>
+        <h2 tabindex="-1" id="check-summary"></h2>
+        <p id="check-diff" dir="auto"></p>
+        <p id="check-hint"></p>
+        <p class="check-next"><a href="/dictation-custom-words/">Fix recurring names</a><a href="/download.html">Try with PressTalk <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <p id="check-info">Up to 120 words per text. This page compares text locally without sending your input or requesting microphone access. Use a non-sensitive sentence. Your dictation app controls the recording.</p>
+    </section>
+    <noscript><div class="check-paper"><h2>A test without JavaScript</h2><p>Dictate this sentence into a blank note and compare the words yourself.</p><p class="check-quote">I will send you the draft this afternoon.</p></div></noscript>
+  </div>
+  <div class="check-guide">
+    <section><h2>What counts as an error?</h2>
+      <p>The check counts the fewest word substitutions, insertions and deletions needed to match the reference. It ignores case and punctuation. “Four” and “4” count as different words. A hyphen separates words.</p>
+      <p>Dropping “not” can reverse a request. Reread the message before you send it, especially names, dates and amounts.</p>
+    </section>
+    <section><h2>How do I test a dictation app?</h2>
+      <p>Use a sentence you write often. Speak at your usual pace, then compare the text before correcting it. Repeat in your everyday app. Did the sentence land in the right field?</p>
+      <p>For a recurring name, <a href="/dictation-custom-words/">try a custom spelling</a>. If the field stays empty, <a href="/mac-dictation/">check the shortcut, microphone and insertion</a>.</p>
+    </section>
+  </div>
+  <div class="document check-report" id="measurements">
+    <p class="eyebrow">Measurements on Mac</p>
+    <h2>How well does PressTalk handle German speech?</h2>
+    <p class="intro">We ran these lab tests with PressTalk 0.1.7 on an M4 Max on September 5, 2026. Your Mac, voice and current app version may give different results.</p>
+    <section><h3>German recognition</h3>
+      <p class="measurement">12.71% <small>word error rate</small></p>
+      <p>We counted all 144 clips from three synthetic voices. Each produced text. Word error rate divides the word edits required by the total number of reference words.</p>
+      <p>The default configuration included a vocabulary correction pass. Many words on that list also appeared in the references, which makes the result optimistic. The test did not cover real speakers in different rooms.</p>
+      <p><a href="https://github.com/subtract0/presstalk/tree/v0.1.25/eval/de">German test materials</a> · <a href="https://github.com/subtract0/presstalk/blob/main/docs/MEASUREMENTS.md">Full measurement report and method</a></p>
+    </section>
+    <section><h3>From releasing the key to a transcript</h3>
+      <p class="measurement">0.618 s <small>median</small></p>
+      <p>The slowest of six replays of the same audio file took 0.629 seconds. Timing ended with the transcript. The test excluded live microphone capture and insertion into another app. The homepage illustration carries no timing claim.</p>
+    </section>
+    <section><h3>Use by the person who built it</h3>
+      <p>Across 174 dictations on 26 days, the developer observed no technical failures on an M1 Max. That describes one person’s use. Individual word errors can still occur.</p>
+    </section>
+  </div>
+  <section class="try-band" aria-labelledby="own-test">
+    <div>
+      <h2 id="own-test">What were you about to type?</h2>
+      <p>Open a blank note and dictate your next reply. If it needs only a quick edit, try another one tomorrow.</p>
+      <p><a href="/mac-dictation/#compatibility">Will PressTalk run on my Mac?</a></p>
+    </div>
+    <div>
+      <a class="button" href="/download.html">Try PressTalk free <span aria-hidden="true">↗</span></a>
+      <p class="trial-note">3 days from the first successful dictation. No account or card. Keep it for <a href="/buy.html">$20 once</a>.</p>
+      <div class="handoff" data-link="https://presstalk.app/download.html" hidden>
+    <button class="copy-link" type="button">Copy the Mac download link</button>
+    <span role="status" aria-live="polite"></span>
+    <input type="text" aria-label="Link to copy" readonly value="https://presstalk.app/download.html" hidden>
+  </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer wrap"><p>Press. Talk. Back to your day.</p>
+  <div class="footer-links"><a href="/">PressTalk</a><a href="/impressum.html">Impressum</a><a href="https://github.com/subtract0/presstalk/blob/main/docs/PRIVACY.md" hreflang="en">Privacy</a><a href="https://github.com/subtract0/presstalk/blob/main/docs/SUPPORT.md" hreflang="en">Support</a><a href="/de/diktat-test/" lang="de" hreflang="de">Deutsch</a></div>
+</footer>
 </body></html>

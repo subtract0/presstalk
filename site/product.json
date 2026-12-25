@@ -13,7 +13,20 @@
     "clipboard": "Uses the standard macOS clipboard. Check Handoff, clipboard utilities and destination app sync.",
     "supportedPlatforms": [
       "macOS"
-    ]
+    ],
+    "personalVocabulary": {
+      "method": "Exact phrase replacements after speech recognition. Multiple variants can use one spelling.",
+      "storage": "Local Mac settings",
+      "open": [
+        "Settings",
+        "Personal Vocabulary",
+        "Add spelling"
+      ],
+      "fields": [
+        "Preferred spelling",
+        "Recognized phrases, one per line"
+      ]
+    }
   },
   "trial": {
     "days": 3,
@@ -37,7 +50,8 @@
         "currency": "USD"
       },
       "dictationGuide": "https://presstalk.app/mac-dictation/",
-      "freeSpeakingTimeCalculator": "https://presstalk.app/speaking-time/"
+      "freeSpeakingTimeCalculator": "https://presstalk.app/speaking-time/",
+      "customVocabularyGuide": "https://presstalk.app/dictation-custom-words/"
     },
     "de": {
       "home": "https://presstalk.app/de/",
@@ -48,7 +62,8 @@
         "currency": "EUR"
       },
       "dictationGuide": "https://presstalk.app/de/diktieren-am-mac/",
-      "freeSpeakingTimeCalculator": "https://presstalk.app/de/sprechtempo/"
+      "freeSpeakingTimeCalculator": "https://presstalk.app/de/sprechtempo/",
+      "customVocabularyGuide": "https://presstalk.app/de/diktat-eigennamen/"
     }
   },
   "evidence": "https://presstalk.app/evidence.html",

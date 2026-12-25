@@ -1,0 +1,47 @@
+.spelling-page .sample s { display: inline-block; font-size: .86em; color: #64705e; text-decoration-color: var(--accent); text-decoration-thickness: .075em; }
+.spelling-page .sample strong { color: #1e5036; display: inline-block; }
+.spelling-work { background: white; border: 1px solid var(--line); grid-column: 1 / -1; padding: clamp(24px, 3.6vw, 48px); border-radius: 26px; }
+.spelling-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.spelling-top h2 { margin: 0 0 7px; }
+.spelling-top p, .spelling-steps p:not(.step-no) { font-size: 16px; color: var(--copy); text-wrap: pretty; }
+.spelling-steps p:not(.step-no) { margin: 0 0 18px; }
+.spelling-page .word-link, .spelling-page .word-action, .spelling-page .examples button { appearance: none; border: 0; border-radius: 999px; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px; background: transparent; color: var(--green); }
+.spelling-page .word-link { border-radius: 7px; text-decoration: underline; text-underline-offset: .23em; padding-inline: 1px; }
+#empty { flex: none; margin-top: -6px; }
+.examples { margin: 30px 0 26px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.examples span { font-size: 15px; color: var(--copy); margin-right: 7px; }
+.spelling-page .examples button { background: var(--paper); border: 1px solid var(--line); }
+.spelling-page .examples [aria-pressed=true], .spelling-page .word-action { border-color: var(--green); color: #fff; background: var(--green); }
+.spelling-page button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 4px; }
+.spelling-page button:disabled { opacity: .58; }
+.work-columns { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 6%; }
+.work-columns label { display: block; font-size: 17px; font-weight: 650; letter-spacing: -.025em; margin: 0 0 8px; }
+.spelling-page :is(.work-columns input, .work-columns textarea, #manual) { display: block; resize: vertical; border: 1px solid #878f81; border-radius: 11px; color: var(--ink); background: var(--paper); width: 100%; padding: 12px 15px; font: 17px/1.5 var(--body); min-height: 52px; }
+.work-columns .caption, .spelling-work > .caption { font-size: 14px; color: var(--copy); line-height: 1.5; margin-top: 9px; text-wrap: pretty; }
+.work-columns label[for=preferred] { margin-top: 24px; }
+.out-card { background: #e7efdf; color: #284335; padding: 18px 22px; border-radius: 15px; margin-top: 18px; }
+.out-card h3 { font: 600 14px/1.3 var(--body); margin: 0; }
+#result { font: 500 20px/1.45 var(--body); margin: 10px 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 20rem; overflow: auto; user-select: text; }
+#result:empty { display: none; }
+#result mark { color: #173c26; background: #c8e3b2; border-radius: 3px; font-weight: 660; }
+#feedback[data-error] { color: #8e311b; }
+.word-export { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 8px; font-size: 15px; }
+.word-export [role=status] { color: var(--green); font-weight: 600; }
+.word-export [role=status]:empty { display: none; }
+.spelling-work > .caption { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 20px; max-width: 90ch; }
+@media (max-width: 800px) {
+  .work-columns { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .spelling-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .spelling-work { padding: clamp(18px, 4vw, 32px); }
+  .spelling-top { flex-direction: column; gap: 3px; }
+  #empty { margin: 0; }
+  .examples { margin: 8px 0 24px; }
+  .spelling-page .examples button { padding: 7px 12px; }
+  .spelling-page h1 { text-wrap: pretty; }
+  .out-card { padding: 16px; }
+}
+@media (max-width: 480px) {
+  .examples span { width: 100%; }
+  .spelling-page .examples button { padding: 7px 10px; font-size: 14px; }
+  .spelling-work { border-radius: 18px; }
+}

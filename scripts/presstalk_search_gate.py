@@ -34,6 +34,7 @@ class Document(HTMLParser):
         self.canon = []
         self.alternates = {}
         self.links = []
+        self.anchors = set()
         self.headings = 0
         self.title = ''
         self.descriptions = []
@@ -63,6 +64,8 @@ class Document(HTMLParser):
             check(not (a.get('name') == 'robots' and 'noindex' in a.get('content', '')), self.path, 'noindex')
         if tag == 'h1':
             self.headings += 1
+        if tag == 'a' and a.get('href'):
+            self.anchors.add(urljoin(BASE + self.path, a['href']))
         if tag == 'title':
             self.active_title = True
         if tag == 'script' and a.get('type') == 'application/ld+json':
@@ -141,6 +144,20 @@ def main():
         for link in fact.values():
             if isinstance(link, str):
                 check(link in sitemap,'product.json','unexpected page '+link)
+        # A search entry needs a visible route into the site in each language.
+        for key in ('dictationGuide','freeSpeakingTimeCalculator','customVocabularyGuide'):
+            address = fact.get(key,'')
+            entry = pages.get(urlsplit(address).path)
+            check(entry and entry.lang == lang, 'product.json', 'missing localised '+key+' for '+lang)
+            if not entry:
+                continue
+            check(address in doc.anchors,doc.path,'missing entry link to '+key)
+            check(fact['download'] in entry.anchors,entry.path,'no trial link in page language')
+            if key == 'customVocabularyGuide':
+                check(any(n['@type']=='WebApplication' and n.get('isAccessibleForFree') is True
+                          and n.get('url')==address for n in entry.nodes),entry.path,'missing free preview')
+                check({'preview','heard','preferred','sentence','result','mac','presstalk'} <= entry.ids,
+                      entry.path,'missing spelling preview or setup steps')
     for link in re.findall(r'\]\((https://presstalk.app/[^)]+)\)',(SITE/'llms.txt').read_text()):
         check(local(link).is_file(),'llms.txt','missing resource '+link)
     for error in errors:

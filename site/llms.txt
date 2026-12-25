@@ -14,12 +14,14 @@ The trial lasts three days from the first successful dictation. It needs no acco
 - [Privacy](https://github.com/subtract0/presstalk/blob/main/docs/PRIVACY.md)
 - [Homebrew cask and checksum](https://github.com/subtract0/homebrew-presstalk/blob/main/Casks/presstalk.rb)
 - [Support](https://github.com/subtract0/presstalk/blob/main/docs/SUPPORT.md)
+- [Custom dictation vocabulary and spelling preview](https://presstalk.app/dictation-custom-words/)
 
 ## Deutsch
 - [PressTalk für Mac](https://presstalk.app/de/)
 - [Einrichtung und Download](https://presstalk.app/de/download.html)
 - [Aktuelles Lizenzangebot](https://presstalk.app/de/buy.html)
 - [Am Mac diktieren und offline testen](https://presstalk.app/de/diktieren-am-mac/)
+- [Schreibweisen für Eigennamen und Kürzel](https://presstalk.app/de/diktat-eigennamen/)
 
 ## Free browser tools
 - [Speaking time calculator](https://presstalk.app/speaking-time/)

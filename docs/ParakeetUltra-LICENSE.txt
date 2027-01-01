@@ -1,0 +1,16 @@
+Parakeet Ultra INT8 for PressTalk
+
+The included Core ML export was created by Fluid Inference from Moondream's Parakeet Ultra, a post-trained version of NVIDIA Parakeet TDT 0.6B v3. PressTalk includes the exported weights, vocabulary and configuration without changes.
+
+Core ML export by Fluid Inference
+https://huggingface.co/FluidInference/parakeet-ultra-coreml/tree/95eaa59a39d4394f047a4dc5cce480388a60d1b6
+
+Parakeet Ultra by Moondream
+https://huggingface.co/moondream/parakeet-ultra
+
+Original Parakeet TDT 0.6B v3 by NVIDIA
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+
+The model is licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+The license covers these model files. No endorsement of PressTalk is implied.

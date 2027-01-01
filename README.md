@@ -2,7 +2,7 @@
 
 Push-to-talk dictation for Apple Silicon Macs (M1 or later), running macOS 14 or
 later. Hold `Fn`, speak, release, and PressTalk pastes the text into your focused
-text field. Recognition runs locally; Settings offers Neural Engine/CPU and GPU/CPU processing.
+text field. Parakeet Ultra runs locally. Settings offers Neural Engine/CPU and GPU/CPU processing.
 
 [Download PressTalk](https://presstalk.app/download.html) for a three-day free
 trial, with no card or account required. Homebrew is also available:
@@ -13,7 +13,7 @@ brew install --cask presstalk
 ```
 
 First launch walks through the permissions needed for your chosen shortcut and
-downloads the speech model (~460 MB). Then click a text field, hold `Fn / Globe`,
+prepares the included Parakeet Ultra model. Then click a text field, hold `Fn / Globe`,
 speak, and release. If Fn does not respond, setup also offers `Option + Space`
 or `F5`. Dictation works offline after setup.
 
@@ -50,7 +50,7 @@ calculator accepts numbers only. Both guides also work with ordinary browser con
 | Support and refunds | [docs/SUPPORT.md](docs/SUPPORT.md) |
 | What it costs | [docs/MONETIZATION.md](docs/MONETIZATION.md) |
 | Product website | [presstalk.app](https://presstalk.app/) · [source](site/index.html) |
-| Current public release | [PressTalk 0.1.29](https://github.com/subtract0/presstalk/releases/tag/v0.1.29) |
+| Current public release | [PressTalk 0.1.32](https://github.com/subtract0/presstalk/releases/tag/v0.1.32) |
 | Purchase and licence delivery | [commerce/README.md](commerce/README.md) |
 | What is measured, and how | [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md) |
 | Completed public launch record | [9 September release verification](docs/purchases/2026-09-09-public-release.md) |
@@ -62,8 +62,8 @@ calculator accepts numbers only. Both guides also work with ordinary browser con
 
 ## Current state
 
-**The public 0.1.29 release is Developer ID signed and notarized by Apple.**
-Download the DMG, drag PressTalk into Applications, and open it from there.
+**The public 0.1.32 release is Developer ID signed and notarized by Apple.**
+Open the DMG and double-click PressTalk. Choose **Install and Open** or **Update and Open**.
 The older certificate and manual-fulfilment tasks in the historical launch
 checklist are not the current distribution status.
 
@@ -81,11 +81,21 @@ is available for existing buyers.
 
 **Known limitations:** the first recording after connecting AirPods can stop
 with a retry message; release the key, wait briefly, and dictate again.
-Interrupted recordings insert nothing. Compatibility with macOS 27 has not yet
-been verified on a Mac running that release. See [support](docs/SUPPORT.md) and
-the [release notes](https://github.com/subtract0/presstalk/releases/tag/v0.1.29).
+Interrupted recordings insert nothing. Insertion on macOS 27 is still being verified across apps. See [support](docs/SUPPORT.md) and
+the [release notes](https://github.com/subtract0/presstalk/releases/tag/v0.1.32).
 
-Recognition uses local Parakeet v3 through Core ML; Settings offers
+[Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) runs through
+Core ML using the [Fluid Inference export](https://huggingface.co/FluidInference/parakeet-ultra-coreml/tree/95eaa59a39d4394f047a4dc5cce480388a60d1b6).
+The unmodified model is distributed under [Creative Commons Attribution](docs/ParakeetUltra-LICENSE.txt).
+The app includes attribution in ParakeetUltra-LICENSE.txt.
+
+If you correct a word in a supported field, choose **Remember** to save
+your spelling locally. The inserted text can be checked for up to 30 seconds.
+See [privacy](docs/PRIVACY.md) for what this reads. Settings lets you disable
+suggestions or English technical terms independently. **Learn word…** lets
+you record a term and enter your preferred spelling.
+
+Settings offers
 Neural Engine/CPU and GPU/CPU processing. A larger WhisperKit model can
 re-check low-confidence results, but it is a separate ~620 MB download that is
 never fetched implicitly — without it, dictation runs on Parakeet alone and

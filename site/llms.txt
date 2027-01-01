@@ -1,6 +1,6 @@
 # PressTalk
 
-> PressTalk is a Mac dictation app. Hold Fn, speak and release to insert text in the active app. It requires Apple Silicon (M1 or later) and macOS 14 or later. Dictation works offline after the initial speech model download of about 460 MB.
+> PressTalk is a Mac dictation app. Hold Fn, speak and release to insert text in the active app. It requires Apple Silicon (M1 or later) and macOS 14 or later. PressTalk 0.1.32 includes Parakeet Ultra for offline dictation. Personal Vocabulary saves suggested spelling corrections locally when you choose Remember.
 
 The trial lasts three days from the first successful dictation. It needs no account or card and ends automatically. A Mac licence is a one-time purchase. Check the relevant local licence page for current terms. Insertion uses the standard macOS clipboard, so Handoff, clipboard managers and the destination app matter for privacy.
 

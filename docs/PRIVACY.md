@@ -11,8 +11,8 @@ local.
 ## The short version
 
 > Dictation runs on your Mac. PressTalk does not upload your recordings or your
-> dictated text. Downloading the speech models during setup needs an internet
-> connection. After setup, dictation works offline.
+> dictated text. Parakeet Ultra comes with the app. After setup, dictation
+> works offline.
 
 ## What happens to your data
 
@@ -24,10 +24,32 @@ local.
 | The clipboard | Every dictation passes through the normal macOS clipboard on its way into the app, then the previous contents are put back about a second later | While it is on the clipboard it follows macOS clipboard behaviour, including Universal Clipboard if you have Handoff on |
 | Trace log (`~/Library/Logs/presstalk_trace.log`) | Your Mac. Transcripts are redacted to a length, a word count, and a short digest. Rotates at 8 MB | No, unless you attach it to a support email yourself |
 | Diagnostics export | A file you choose to create | Only if you send it |
-| Speech models (~460 MB) | `~/Library/Application Support/` | Downloaded from huggingface.co during setup |
+| Parakeet Ultra | Included inside PressTalk.app | No separate model request |
 | App update checks and downloads (0.1.26 onward) | PressTalk's update feed and GitHub release hosting | Ordinary HTTPS requests reveal your IP address and app/user-agent metadata to the hosting providers; no recordings, transcripts or licence keys are sent |
 | Licence key | Purchase service and your Mac, checked locally after import | Delivered through your receipt, email or licence file. The app does not upload it or contact an activation server |
 | Purchase email and order identifiers | Payment processor and purchase service | Used to verify payment, deliver the licence and recover the same licence later |
+
+### Correction suggestions in PressTalk 0.1.32
+
+**Ask to remember words I correct after dictation** starts enabled. Turn it
+off in Settings to disable the checks. The separate technical vocabulary
+switch only affects text processing on this Mac.
+
+With automatic paste and existing Accessibility permission, PressTalk checks
+the field type, selection and character count before insertion. It verifies
+the inserted range against the dictation in the same field. For up to 30
+seconds it can check that range again after an edit, adjusting for the change
+in length. This uses text change notifications and range requests. The
+correction feature never requests the entire document or records keystrokes.
+It skips secure fields, unsupported apps and insertions over 4,096 UTF-16
+units. A focus change, another dictation, sleep or **Forget These** ends
+the check.
+
+The suggestion stays in memory. Selecting **Remember** rechecks the edit
+and saves only the recognized phrase and preferred spelling in local
+Personal Vocabulary. You can edit or remove that rule in Settings. Declining
+or ignoring a suggestion saves nothing. Corrections are never sent to a
+service or used to train the speech model.
 
 ### About the clipboard, specifically
 
@@ -46,11 +68,9 @@ AirDrop & Handoff.
 
 ## What PressTalk connects to
 
-In normal dictation mode, the app uses the network for model setup and, from
-version 0.1.26, optional app updates. It does not send anything you said:
+Standard dictation uses the included model. App updates and optional models can use the network.
 
-- **huggingface.co** — downloads the speech recognition model, and a tokenizer
-  file for the optional second-pass model. Hugging Face sees a download request
+- **huggingface.co** — provides files for the optional second-pass model if enabled. Hugging Face sees a download request
   and your IP address, the same as any file download.
 - **presstalk.app and GitHub release hosting** — checks the signed update feed
   and downloads signed app updates. Automatic checks and downloads are enabled
@@ -77,8 +97,12 @@ not fetched unless you ask for it, and it also runs locally.
 **Assistant mode is not dictation mode.** PressTalk ships in dictation mode: hold,
 speak, release, paste. It also contains an experimental assistant mode which, if
 you turn it on, sends your transcript to an endpoint you configure. That mode is
-off by default and you have to set an environment variable to reach it. If you
-turn it on, your transcript goes wherever you pointed it.
+off by default. Setting `JARVISTAP_AGENT_MODE=agent` sends the transcript to
+the assistant endpoint. The separate `codex-confirm-execute` mode sends it
+to the configured Codex tool and saves up to 60 conversation turns and the
+pending command in a local conversation-memory file. Assistant replies and
+some debugging details may appear verbatim in local logs and diagnostics.
+Empty or unrecognized mode values select local dictation.
 
 **Buying is not anonymous.** Stripe processes the payment. The purchase service
 reads the payment status, purchased item and checkout email address. It stores

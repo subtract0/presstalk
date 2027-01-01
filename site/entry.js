@@ -42,11 +42,11 @@
     const state = no ? 'unsupported' : yes ? 'meets_requirements' : 'check_about_this_mac';
     const answer = german ? {
       unsupported: 'PressTalk benötigt einen Apple-Chip ab M1 und macOS 14 oder neuer. Probiere die eingebaute Diktierfunktion aus.',
-      meets_requirements: 'Deine Angaben erfüllen die Mindestanforderungen. Die Einrichtung lädt etwa 460 MB. Unter macOS 27 ist das Einfügen noch nicht vollständig geprüft. Teste es vor dem Kauf in deiner App.',
+      meets_requirements: 'Deine Angaben erfüllen die Mindestanforderungen. Parakeet Ultra ist in der App enthalten. Unter macOS 27 ist das Einfügen noch nicht vollständig geprüft. Teste es vor dem Kauf in deiner App.',
       check_about_this_mac: 'Öffne im Apple-Menü „Über diesen Mac“. Dort stehen der Chip und die macOS-Version.'
     } : {
       unsupported: 'PressTalk requires an Apple chip (M1 or later) and macOS 14 or later. Try the built-in Dictation feature.',
-      meets_requirements: 'Your selection meets the minimum requirements. Setup downloads about 460 MB. Insertion on macOS 27 is not fully verified. Try it in your app before buying.',
+      meets_requirements: 'Your selection meets the minimum requirements. The app includes Parakeet Ultra. Insertion on macOS 27 is not fully verified. Try it in your app before buying.',
       check_about_this_mac: 'Choose About This Mac in the Apple menu to see the chip and macOS version.'
     };
     const guide = home + (german ? 'diktieren-am-mac/' : 'mac-dictation/');

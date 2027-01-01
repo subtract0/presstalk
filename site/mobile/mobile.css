@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fcfcf7;
+  --ink: #10332d;
+  --muted: #435b56;
+  --link: #04614e;
+  --lines: #cedbd3;
+  --panel: #e6f4eb;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1.05rem/1.58 Archivo, -apple-system, system-ui, sans-serif;
+  text-wrap: pretty;
+}
+* { box-sizing: border-box }
+body { margin: auto; width: min(45rem, 100%); padding: 0 clamp(1.1rem, 5vw, 2.8rem) 2rem }
+header, footer, nav, .brand { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1.2rem }
+header, footer { justify-content: space-between; padding: 1.3rem 0 }
+header { border-bottom: 1px solid var(--lines) }
+.brand { gap: .5rem; text-decoration: none; color: var(--ink); font-size: 1.2rem; font-weight: 700 }
+a { color: var(--link); text-underline-offset: .17em }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+nav, footer, .intro, .status { font-size: .94rem }
+.intro { margin: 3rem 0 .45rem; color: var(--link); font-weight: 700 }
+h1, h2 { font-weight: 700; text-wrap: balance; line-height: 1.08; letter-spacing: -.038em }
+h1 { font-size: clamp(2.2rem, 7.7vw, 3.8rem); margin: 0 0 1.4rem; overflow-wrap: anywhere }
+h2 { margin: 2.2rem 0 .65rem; font-size: clamp(1.35rem, 4vw, 1.7rem) }
+p, li { color: var(--muted); margin: .55rem 0 1rem }
+ol { padding-left: 1.5rem }
+strong, li::marker { color: var(--ink) }
+.status { border-radius: 1rem; background: var(--panel); padding: 1.1rem 1.25rem; margin-top: 1.3rem; color: var(--ink) }
+details { border-bottom: 1px solid var(--lines); padding: 1rem 0 }
+summary { cursor: pointer; font-weight: bold }
+details p { margin-bottom: .15rem }
+footer { margin-top: 3rem; border-top: 1px solid var(--lines) }
+@media (prefers-color-scheme:dark) {
+ :root { --ink:#f4f9ef; --paper:#092721; --muted:#c0d4ce; --link:#80edc4; --panel:#163f35; --lines:#396157 }
+}
